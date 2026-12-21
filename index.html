@@ -25,7 +25,7 @@
 </section>
 <section id="journal" class="hidden"><h2>お留守番日記</h2><p class="intro" id="journalIntro"></p><div id="entries"></div></section>
 <section id="collection" class="hidden"><h2>暮らしの道具</h2><p class="intro" id="collectionIntro"></p><div id="favoriteSummary" class="panel" style="margin-bottom:12px"></div><div id="items" class="items"></div><div class="panel" style="margin-top:16px"><h3>お留守番の記録</h3><p id="stats"></p><p class="fine">時間はこのアプリを表示していなかった時間です。</p></div></section>
-<section id="settings" class="hidden"><h2>設定</h2><p class="intro">ペットと暮らしの管理</p><div class="panel"><h3>ペット</h3><div class="setting"><label for="petInput">名前</label><input id="petInput" maxlength="20"></div><button class="button" id="rename">名前を保存</button></div><div class="panel"><h3>データ</h3><p id="storageMode">保存方式を確認中…</p><p id="persistentStatus">保存データの保護：確認中</p><button class="button" id="persist">永続保存を要求</button><p class="fine">ブラウザのデータ消去に備え、定期的にバックアップしてください。</p><div class="row"><button class="button" id="backup">バックアップ書出し</button><button class="button" id="restore">復元</button><input type="file" id="file" accept=".json,application/json" hidden></div></div><div class="panel"><h3>アプリのインストール</h3><p id="pwaStatus">確認中…</p><div class="row"><button class="button primary" id="installApp" disabled>インストール</button><button class="button hidden" id="updateApp">更新を適用</button></div><p class="fine" id="installHint">ブラウザのメニューからホーム画面に追加できます。</p></div><div class="panel dev"><h3>開発・試験用</h3><p>非表示時間を加算して成長・日記・解除を確認します。実際の計測値ではありません。</p><div class="row" id="sim"><button class="button" data-min="30">＋30分</button><button class="button" data-min="480">＋8時間</button><button class="button" data-min="10080">＋7日</button></div><p>犬・猫の見た目を試すため、別個体を作成できます。現在の育成は初期化されます。</p><div class="row"><button class="button" id="newDog">犬で初期化</button><button class="button" id="newCat">猫で初期化</button></div></div><p class="fine">Phase 2 v0.5 ・ 通信訪問機能は未実装</p></section>
+<section id="settings" class="hidden"><h2>設定</h2><p class="intro">ペットと暮らしの管理</p><div class="panel"><h3>ペット</h3><div class="setting"><label for="petInput">名前</label><input id="petInput" maxlength="20"></div><button class="button" id="rename">名前を保存</button></div><div class="panel"><h3>データ</h3><p id="storageMode">保存方式を確認中…</p><p id="persistentStatus">保存データの保護：確認中</p><button class="button" id="persist">永続保存を要求</button><p class="fine">ブラウザのデータ消去に備え、定期的にバックアップしてください。</p><div class="row"><button class="button" id="backup">バックアップ書出し</button><button class="button" id="restore">復元</button><input type="file" id="file" accept=".json,application/json" hidden></div></div><div class="panel"><h3>アプリのインストール</h3><p id="pwaStatus">確認中…</p><div class="row"><button class="button primary" id="installApp" disabled>インストール</button><button class="button" id="checkUpdate" disabled>更新を確認</button><button class="button" id="updateApp" disabled>更新を適用</button></div><p class="fine" id="updateStatus" role="status">更新機能を準備しています…</p><p class="fine" id="installHint">ブラウザのメニューからホーム画面に追加できます。</p></div><div class="panel dev"><h3>開発・試験用</h3><p>非表示時間を加算して成長・日記・解除を確認します。実際の計測値ではありません。</p><div class="row" id="sim"><button class="button" data-min="30">＋30分</button><button class="button" data-min="480">＋8時間</button><button class="button" data-min="10080">＋7日</button></div><p>犬・猫の見た目を試すため、別個体を作成できます。現在の育成は初期化されます。</p><div class="row"><button class="button" id="newDog">犬で初期化</button><button class="button" id="newCat">猫で初期化</button></div></div><p class="fine">Phase 2 v0.5.1 ・ 通信訪問機能は未実装</p></section>
 </main>
 <nav class="nav" aria-label="画面切替">
 <button data-page="garden" class="active"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10H3zM9 21v-7h6v7"/></svg>お庭</button>
@@ -520,21 +520,72 @@ $('persist').onclick=async()=>{try{const ok=await navigator.storage.persist();sh
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installApp').disabled=false;$('installHint').textContent='ホーム画面にアプリとして追加できます。'});
 $('installApp').onclick=async()=>{if(!installPrompt)return;const e=installPrompt;installPrompt=null;$('installApp').disabled=true;try{await e.prompt();await e.userChoice}catch{}};
 window.addEventListener('appinstalled',()=>{installPrompt=null;$('installApp').disabled=true;$('installHint').textContent='ホーム画面から起動できます。';$('pwaStatus').textContent='アプリとしてインストール済み'});
-function showUpdate(){ $('updateApp').classList.remove('hidden'); }
-$('updateApp').onclick=async()=>{if(!registration?.waiting)return;await writeTail;registration.waiting.postMessage({type:'ACTIVATE_UPDATE'})};
+let checkingUpdate=false,applyingUpdate=false,updateWatchdog=null;
+function updateControls(message){
+ const usable=!!registration;
+ $('checkUpdate').disabled=!usable||checkingUpdate||applyingUpdate;
+ $('updateApp').disabled=!registration?.waiting||applyingUpdate;
+ if(message)$('updateStatus').textContent=message;
+}
+function showUpdate(){
+ if(registration?.waiting){checkingUpdate=false;updateControls('新しいバージョンを準備しました。「更新を適用」を押してください。')}
+}
+function watchInstaller(worker){
+ if(!worker)return;
+ const notify=()=>{
+  if(worker.state==='installed'){checkingUpdate=false;if(registration?.waiting)showUpdate();else updateControls('更新の準備が完了しました。')}
+  else if(worker.state==='redundant'){checkingUpdate=false;updateControls('更新の準備が完了しませんでした。通信状態を確認してください。')}
+  else if(worker.state==='installing')updateControls('新しいバージョンを取得しています…');
+ };
+ worker.addEventListener('statechange',notify);notify()
+}
+function waitInstaller(worker,timeout=15000){
+ if(!worker||['installed','activated','redundant'].includes(worker.state))return Promise.resolve();
+ return new Promise(resolve=>{
+  let timer;const finish=()=>{clearTimeout(timer);worker.removeEventListener('statechange',change);resolve()};
+  const change=()=>{if(['installed','activated','redundant'].includes(worker.state))finish()};
+  worker.addEventListener('statechange',change);timer=setTimeout(finish,timeout);change()
+ })
+}
+$('checkUpdate').onclick=async()=>{
+ if(!registration||checkingUpdate||applyingUpdate)return;
+ if(registration.waiting){showUpdate();return}
+ checkingUpdate=true;updateControls('公開サーバーの更新を確認中…');
+ try{
+  await registration.update();
+  if(registration.installing){updateControls('新しいバージョンを取得しています…');await waitInstaller(registration.installing)}
+  if(registration.waiting)showUpdate();
+  else if(registration.installing)updateControls('更新の準備中です。しばらくしてから確認してください。');
+  else updateControls('公開済みの新しい更新はありません。');
+ }catch{updateControls('更新を確認できませんでした。通信状態を確認してください。')}
+ finally{checkingUpdate=false;updateControls()}
+};
+$('updateApp').onclick=async()=>{
+ if(!registration?.waiting||applyingUpdate)return;
+ applyingUpdate=true;updateControls('育成データを保存して更新を適用しています…');
+ try{
+  await writeTail;
+  if(!registration.waiting)throw Error('no waiting worker');
+  registration.waiting.postMessage({type:'ACTIVATE_UPDATE'});
+  updateWatchdog=setTimeout(()=>{applyingUpdate=false;updateControls('更新の切り替えを確認できませんでした。アプリを閉じて再起動してください。')},15000)
+ }catch{applyingUpdate=false;updateControls('更新を適用できませんでした。再度お試しください。')}
+};
 async function setupPWA(){
- if(location.protocol==='file:'){ $('pwaStatus').textContent='単体HTML（PWAインストール対象外）';$('installHint').textContent='ZIPをHTTPSで配信するとPWAとして使用できます。';return }
- if(!('serviceWorker'in navigator)){ $('pwaStatus').textContent='この環境ではオフライン基盤を利用できません';return }
+ if(location.protocol==='file:'){ $('pwaStatus').textContent='単体HTML（PWAインストール対象外）';$('installHint').textContent='ZIPをHTTPSで配信するとPWAとして使用できます。';updateControls('単体HTMLでは更新機能を利用できません。');return }
+ if(!('serviceWorker'in navigator)){ $('pwaStatus').textContent='この環境ではオフライン基盤を利用できません';updateControls('このブラウザでは更新機能を利用できません。');return }
  try{
   registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+  updateControls('「更新を確認」で公開サーバーの更新を確認できます。');
   if(registration.waiting)showUpdate();
-  registration.addEventListener('updatefound',()=>{const worker=registration.installing;worker?.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller)showUpdate()})});
+  if(registration.installing)watchInstaller(registration.installing);
+  registration.addEventListener('updatefound',()=>watchInstaller(registration.installing));
   let hadController=!!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController){location.reload()}else hadController=true});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController){clearTimeout(updateWatchdog);location.reload()}else hadController=true});
   await navigator.serviceWorker.ready;
   $('pwaStatus').textContent=installed()?'PWA起動中・オフライン準備完了':'オフライン用ファイルの準備完了';
   if(installed())$('installHint').textContent='ホーム画面から起動しています。';
- }catch{$('pwaStatus').textContent='オフライン用ファイルの準備に失敗しました'}
+  if(registration.waiting)showUpdate()
+ }catch{$('pwaStatus').textContent='オフライン用ファイルの準備に失敗しました';updateControls('更新機能の準備に失敗しました。通信状態を確認してください。')}
 }
 boot().then(()=>{if(ready){persistenceStatus();setupPWA()}}).catch(()=>{$('bootMessage').textContent='初期化に失敗しました。元のデータは削除していません。'});
 </script></body></html>
