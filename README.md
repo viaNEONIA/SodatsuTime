@@ -1,4 +1,11 @@
 # そだつ時間 Phase 1 / v0.4
+
+## 🐾 アプリを起動・インストール
+
+**[そだつ時間を開く（PWA配布ページ）](https://vianeonia.github.io/SodatsuTime/)**
+
+スマートフォンのChromeまたはSafariで開き、ホーム画面に追加して利用できます。
+
 ## 実装
 Phase 0 v0.3（実機評価9項目OK）の全機能を維持。IndexedDBの一括スナップショット保存、改訂番号、localStorageの復旧用コピー、旧データ自動移行、保存状態の表示、永続保存要求、PWAインストール準備とService Worker更新操作を追加。
 - 旧版のlocalStorageデータは同じオリジンでのみ自動移行。異なるURL・端末・ローカルHTMLの場合は旧版のJSONバックアップを設定から復元。
