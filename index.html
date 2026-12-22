@@ -13,6 +13,7 @@
 #bootBlock{position:fixed;inset:0;z-index:100;background:#eee9da;display:grid;place-items:center;padding:24px}#bootBlock .panel{max-width:420px;text-align:center}#bootBlock .panel p{font-size:14px}#storageMode,#persistentStatus,#pwaStatus{font-size:12px;color:var(--muted)}
 .toyTray{margin-top:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px}.toyChoices{display:flex;gap:7px;flex-wrap:wrap}.toyChoice{display:flex;align-items:center;gap:5px;font-size:12px;min-height:44px;padding:5px 9px;border-radius:9px;background:#f4f1e5;border:1px solid var(--line)}.toyChoice.active{background:#dce9cd;border-color:#789a64}.toyChoice canvas{width:25px;height:25px;image-rendering:pixelated}.toyGuide{font-size:11px;color:var(--muted);margin:7px 0 0}.scene.playing canvas{touch-action:none;cursor:grab}.scene.playing canvas:active{cursor:grabbing}.diaryArt{margin:10px 0 7px;overflow:hidden;border-radius:11px;border:1px solid var(--line);background:#e4e8d5}.diaryArt canvas{display:block;width:100%;height:auto;aspect-ratio:180/132;image-rendering:pixelated}.diaryArt figcaption{font-size:11px;color:var(--muted);padding:6px 9px;background:var(--paper)}
 .friendCard{display:flex;gap:12px;align-items:center;margin:8px 0}.friendCard canvas{width:60px;height:48px;background:#edf0dd;border-radius:9px;flex:none}.friendCard strong{display:block;overflow-wrap:anywhere}.friendCard small{font-size:11px;color:var(--muted)}.friendCard div{min-width:0}.visit-label{margin:10px 2px 0;text-align:center;font-size:12px;color:var(--green)}.visit-list .panel{padding:12px}.visit-list .button{margin:4px 0}
+.weekNav{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center;margin:9px 0}.weekNav .button{padding:9px 10px;min-height:44px}.weekNav strong{text-align:center;font-size:13px;font-variant-numeric:tabular-nums}.weekStats{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f2f4e8;border-radius:10px;padding:10px;margin:10px 0 12px}.weekStats small{display:block;color:var(--muted);font-size:11px}.weekStats strong{font-size:16px;display:block;margin-top:2px;font-variant-numeric:tabular-nums}.weekDay{display:grid;grid-template-columns:64px minmax(0,1fr) 88px;align-items:center;column-gap:7px;row-gap:3px;margin:9px 0;font-size:12px}.weekDay .dayLabel{font-size:12px;white-space:nowrap}.weekDay .dayValue{text-align:right;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}.weekBar{height:10px;background:#e6e6da;border-radius:6px;overflow:hidden}.weekBar span{display:block;height:100%;background:#78946a;border-radius:6px}.weekDay .dayTest{grid-column:2/-1;font-size:11px;color:var(--muted)}.weekAxis{display:grid;grid-template-columns:64px 1fr 88px;gap:7px;font-size:10px;color:var(--muted)}.weekAxis div{display:flex;justify-content:space-between}.weekDay.today .dayLabel{font-weight:700;color:#435c3b}@media(max-width:350px){.weekDay,.weekAxis{grid-template-columns:54px minmax(0,1fr) 77px;gap:5px}.weekDay .dayValue{font-size:11px}.weekStats strong{font-size:14px}}
 </style></head>
 <body>
 <div id="bootBlock"><div class="panel"><h3>そだつ時間</h3><p id="bootMessage">育成データを読み込んでいます…</p></div></div><main class="app">
@@ -24,7 +25,7 @@
 <div class="actions"><button class="action" data-act="feed"><canvas class="glyph" width="24" height="24" data-icon="food"></canvas><b>エサ</b></button><button class="action" data-act="play"><canvas class="glyph" width="24" height="24" data-icon="ball"></canvas><b>遊ぶ</b></button><button class="action" data-act="clean"><canvas class="glyph" width="24" height="24" data-icon="clean"></canvas><b>掃除</b></button></div>
 <div id="toyTray" class="toyTray hidden"><div id="toyChoices" class="toyChoices"></div><div class="row" style="justify-content:space-between;margin-top:7px"><span class="toyGuide" id="toyGuide">おもちゃを選んでください。</span><button id="endPlay" class="button">おしまい</button></div></div><p class="note" id="lastAway"></p><div id="praiseBox" class="panel hidden" style="margin-top:12px;background:#f7f5e9"><h3 id="praiseTitle">今日のお留守番</h3><p id="praiseText"></p><p class="fine" id="praiseMeta"></p><p class="fine" id="praiseYesterday"></p><p class="fine" id="praiseTest"></p></div>
 </section>
-<section id="journal" class="hidden"><h2>お留守番日記</h2><p class="intro" id="journalIntro"></p><div class="panel" id="dailySummary" style="margin-bottom:12px"><h3>日別のお留守番</h3><p class="fine">直近7日間・端末の日付で集計</p><div id="dailyHistory"></div></div><div id="entries"></div></section>
+<section id="journal" class="hidden"><h2>お留守番日記</h2><p class="intro" id="journalIntro"></p><div class="panel" id="dailySummary" style="margin-bottom:12px"><h3>1週間のお留守番</h3><div class="weekNav"><button class="button" id="weekOlder" aria-label="前の7日間">‹ 前へ</button><strong id="weekRange" aria-live="polite"></strong><button class="button" id="weekNewer" aria-label="次の7日間">次へ ›</button></div><div class="weekStats"><div><small>7日間の合計</small><strong id="weekTotal">—</strong></div><div><small>記録日の平均</small><strong id="weekAvg">—</strong></div></div><div class="weekAxis" aria-hidden="true"><span></span><div><span>0</span><span>12</span><span>24時間</span></div><span></span></div><div id="dailyHistory"></div><p class="fine" id="weekNote"></p><p class="fine">このアプリの非表示時間。記録なしの日と試験時間は平均に含めません。</p></div><div id="entries"></div></section>
 <section id="collection" class="hidden"><h2>暮らしの道具</h2><p class="intro" id="collectionIntro"></p><div id="favoriteSummary" class="panel" style="margin-bottom:12px"></div><div id="items" class="items"></div><div class="panel" style="margin-top:16px"><h3>ランダムおもちゃ</h3><p class="fine" id="toyCount"></p><div id="randomToys" class="items" style="max-height:340px;overflow:auto"></div></div><div class="panel" style="margin-top:16px"><h3>お留守番の記録</h3><p id="stats"></p><p class="fine">時間はこのアプリを表示していなかった時間です。</p></div></section>
 <section id="visits" class="hidden"><h2>おともだち</h2><p class="intro">訪問ファイルで、離れたお庭へ遊びに行こう。</p>
 <div class="panel"><h3>QRコードで交流</h3><p class="fine">ペットの訪問・思い出を、近くの端末とネットなしで交換できます。</p><div class="row"><button class="button primary" id="qrSend">訪問QRを表示</button><button class="button" id="qrScan">カメラで読み取る</button><button class="button" id="qrImage">画像から読み取る</button><input id="qrImageFile" type="file" accept="image/*" hidden></div>
@@ -36,7 +37,7 @@
 <div class="panel"><h3>お迎え・おかえり</h3><p>訪問ファイル、または相手から届いた思い出ファイルを読み込みます。</p><button class="button primary" id="receiveVisit">ファイルを読み込む</button><input type="file" id="visitFile" accept=".json,application/json" hidden><p id="visitStatus" class="fine" role="status"></p><div id="activeGuest"></div></div>
 <div class="panel"><h3>持ち帰りの思い出</h3><p class="fine">お見送りした相手に思い出ファイルを送れます。</p><div id="returnList"></div></div>
 <h3>出会ったペット</h3><div id="friendList" class="visit-list"></div></section>
-<section id="settings" class="hidden"><h2>設定</h2><p class="intro">ペットと暮らしの管理</p><div class="panel"><h3>ペット</h3><div class="setting"><label for="petInput">名前</label><input id="petInput" maxlength="20"></div><button class="button" id="rename">名前を保存</button></div><div class="panel"><h3>データ</h3><p id="storageMode">保存方式を確認中…</p><p id="persistentStatus">保存データの保護：確認中</p><button class="button" id="persist">永続保存を要求</button><p class="fine">ブラウザのデータ消去に備え、定期的にバックアップしてください。</p><div class="row"><button class="button" id="backup">バックアップ書出し</button><button class="button" id="restore">復元</button><input type="file" id="file" accept=".json,application/json" hidden></div></div><div class="panel"><h3>アプリのインストール</h3><p id="pwaStatus">確認中…</p><div class="row"><button class="button primary" id="installApp" disabled>インストール</button><button class="button" id="checkUpdate" disabled>更新を確認</button><button class="button" id="updateApp" disabled>更新を適用</button></div><p class="fine" id="updateStatus" role="status">更新機能を準備しています…</p><p class="fine" id="installHint">ブラウザのメニューからホーム画面に追加できます。</p></div><div class="panel dev"><h3>開発・試験用</h3><p>非表示時間を加算して成長・日記・解除を確認します。実際の計測値ではありません。</p><div class="row" id="sim"><button class="button" data-min="30">＋30分</button><button class="button" data-min="480">＋8時間</button><button class="button" data-min="10080">＋7日</button></div><p>犬・猫の見た目を試すため、別個体を作成できます。現在の育成は初期化されます。</p><div class="row"><button class="button" id="newDog">犬で初期化</button><button class="button" id="newCat">猫で初期化</button></div></div><p class="fine">Phase 5.1 v0.9.1 ・ 日別お留守番</p></section>
+<section id="settings" class="hidden"><h2>設定</h2><p class="intro">ペットと暮らしの管理</p><div class="panel"><h3>ペット</h3><div class="setting"><label for="petInput">名前</label><input id="petInput" maxlength="20"></div><button class="button" id="rename">名前を保存</button></div><div class="panel"><h3>データ</h3><p id="storageMode">保存方式を確認中…</p><p id="persistentStatus">保存データの保護：確認中</p><button class="button" id="persist">永続保存を要求</button><p class="fine">ブラウザのデータ消去に備え、定期的にバックアップしてください。</p><div class="row"><button class="button" id="backup">バックアップ書出し</button><button class="button" id="restore">復元</button><input type="file" id="file" accept=".json,application/json" hidden></div></div><div class="panel"><h3>アプリのインストール</h3><p id="pwaStatus">確認中…</p><div class="row"><button class="button primary" id="installApp" disabled>インストール</button><button class="button" id="checkUpdate" disabled>更新を確認</button><button class="button" id="updateApp" disabled>更新を適用</button></div><p class="fine" id="updateStatus" role="status">更新機能を準備しています…</p><p class="fine" id="installHint">ブラウザのメニューからホーム画面に追加できます。</p></div><div class="panel dev"><h3>開発・試験用</h3><p>非表示時間を加算して成長・日記・解除を確認します。実際の計測値ではありません。</p><div class="row" id="sim"><button class="button" data-min="30">＋30分</button><button class="button" data-min="480">＋8時間</button><button class="button" data-min="10080">＋7日</button></div><p>犬・猫の見た目を試すため、別個体を作成できます。現在の育成は初期化されます。</p><div class="row"><button class="button" id="newDog">犬で初期化</button><button class="button" id="newCat">猫で初期化</button></div></div><p class="fine">Phase 5.2 v0.9.2 ・ 週間お留守番</p></section>
 </main>
 <nav class="nav" aria-label="画面切替">
 <button data-page="garden" class="active"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10H3zM9 21v-7h6v7"/></svg>お庭</button>
@@ -390,23 +391,53 @@ function renderPraise(now=Date.now()){
  $('praiseMeta').textContent=key.replaceAll('-','/')+' ・ 0時からのアプリ非表示時間';
  $('praiseYesterday').textContent=yesterday?.real>0?'昨日：'+fmtDaily(yesterday.real)+'　'+dailyPraise(yesterday.real):'';
  $('praiseTest').textContent=today.test>0?'試験加算（別集計）：'+fmtDaily(today.test)+'　'+dailyPraise(today.test):'';
+ renderWeek(now)
+}
+// Read-only seven-day windows use calendar dates, not a rolling 168-hour interval.
+function weekData(ledger,now,offset=0){
+ const days=[];let total=0,recorded=0;
+ for(let i=6;i>=0;i--){
+  const d=new Date(now);d.setHours(12,0,0,0);d.setDate(d.getDate()-offset*7-i);
+  const key=dayKey(d.getTime()),r=ledger[key],real=r?.real||0,test=r?.test||0;
+  if(real>0){recorded++;total+=real}
+  days.push({key,real,test,label:(d.getMonth()+1)+'/'+d.getDate()+' '+['日','月','火','水','木','金','土'][d.getDay()],today:offset===0&&i===0})
+ }
+ return {days,total,recorded,average:recorded?total/recorded:null,hasOlder:Object.keys(ledger).some(k=>k<days[0].key&&(ledger[k].real>0||ledger[k].test>0))}
+}
+let weekOffset=0,weekPetId=null;
+function renderWeek(now=Date.now()){
+ if(weekPetId!==state.pet.id){weekPetId=state.pet.id;weekOffset=0}
+ const ledger=state.dailyAway||{},w=weekData(ledger,now,weekOffset);
+ $('weekRange').textContent=w.days[0].key.replaceAll('-','/')+' ～ '+w.days[6].key.slice(5).replaceAll('-','/');
+ $('weekOlder').disabled=!w.hasOlder;$('weekNewer').disabled=weekOffset===0;
+ $('weekTotal').textContent=w.recorded?fmtDaily(w.total):'—';
+ $('weekAvg').textContent=w.average===null?'—':fmtDaily(w.average);
+ $('weekNote').textContent='実測記録 '+w.recorded+' / 7日'+(weekOffset===0?' ・ 今日の途中経過を含みます。':'')+(w.days.some(d=>d.real>0)?'':' ・ まだ実測記録はありません。');
  const history=$('dailyHistory');history.replaceChildren();
- for(let offset=0;offset<7;offset++){
-  const day=new Date(now);day.setDate(day.getDate()-offset);const k=dayKey(day.getTime()),r=ledger[k];
-  const line=document.createElement('p');line.className='fine';
-  line.textContent=k.replaceAll('-','/')+(offset===0?'（今日）':'')+'：'+(r?.real>0?fmtDaily(r.real)+'　'+dailyPraise(r.real):'記録なし')+(r?.test>0?' ／ 試験 '+fmtDaily(r.test):'');history.append(line)
+ for(const d of w.days){
+  const line=document.createElement('div');line.className='weekDay'+(d.today?' today':'');
+  const label=document.createElement('span');label.className='dayLabel';label.textContent=d.label;
+  const track=document.createElement('div');track.className='weekBar';track.setAttribute('aria-hidden','true');
+  const fill=document.createElement('span');fill.style.width=Math.min(100,d.real/DAY*100)+'%';track.append(fill);
+  const value=document.createElement('span');value.className='dayValue';value.textContent=d.real>0?fmtDaily(d.real):'記録なし';
+  line.append(label,track,value);
+  if(d.test>0){const t=document.createElement('span');t.className='dayTest';t.textContent='試験 '+fmtDaily(d.test)+'（別集計）';line.append(t)}
+  history.append(line)
  }
 }
+$('weekOlder').onclick=()=>{if(!ready||blocked||$('weekOlder').disabled)return;weekOffset++;renderWeek()};
+$('weekNewer').onclick=()=>{if(!ready||blocked||weekOffset<=0)return;weekOffset--;renderWeek()};
+
 function renderToyCollection(){
  const list=$('randomToys');$('toyCount').textContent=state.toyCollection.length+' / '+TOY_LIMIT+'種類 ・ 累計1時間で最初の1個、その後6時間ごとに新しいおもちゃが届きます。';
  if($('collection').classList.contains('hidden'))return;list.replaceChildren();
  for(const id of [...state.toyCollection].reverse()){const def=generatedToy(id),b=document.createElement('button');b.className='item';const c=document.createElement('canvas');c.width=c.height=24;icon(c.getContext('2d'),id,0,0);const t=document.createElement('div'),n=document.createElement('strong'),hint=document.createElement('small');n.textContent=def.n;hint.textContent='遊ぶ';t.append(n,hint);b.append(c,t);b.onclick=()=>{switchPage('garden');beginPlay(id)};list.append(b)}
 }
-function switchPage(id){if(id!=='visits')closeQR();if(id!=='garden')endPlaySession();for(const x of ['garden','journal','collection','visits','settings'])$(x).classList.toggle('hidden',x!==id);document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='journal'){state.unread=false;save()}render();window.scrollTo(0,0)}
+function switchPage(id){if(id!=='visits')closeQR();if(id!=='garden')endPlaySession();for(const x of ['garden','journal','collection','visits','settings'])$(x).classList.toggle('hidden',x!==id);document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='journal'){weekOffset=0;state.unread=false;save()}render();window.scrollTo(0,0)}
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>switchPage(b.dataset.page));
 $('rename').onclick=()=>{const n=$('petInput').value.trim();if(n){state.pet.name=n;save();render();showToast('名前を保存しました')}};
 $('backup').onclick=()=>{const a=document.createElement('a');const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='sodatsu-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-$('restore').onclick=()=>$('file').click();$('file').onchange=async()=>{try{const f=$('file').files[0];if(!f||f.size>10000000)throw Error();const v=JSON.parse(await f.text());if(!validate(v))throw Error();if(confirm('現在の育成データを置き換えますか？')){endPlaySession();state=migrate(v);state.hiddenAt=null;save();render();showToast('復元しました')}}catch{showToast('対応するバックアップではありません')}finally{$('file').value=''}};
+$('restore').onclick=()=>$('file').click();$('file').onchange=async()=>{try{const f=$('file').files[0];if(!f||f.size>10000000)throw Error();const v=JSON.parse(await f.text());if(!validate(v))throw Error();if(confirm('現在の育成データを置き換えますか？')){endPlaySession();state=migrate(v);weekOffset=0;state.hiddenAt=null;save();render();showToast('復元しました')}}catch{showToast('対応するバックアップではありません')}finally{$('file').value=''}};
 $('sim').onclick=e=>{const n=Number(e.target.dataset.min);if(n>0){applyAway(n*MIN,Date.now(),true);render();showToast(fmt(n)+'を試験加算しました')}};
 function reset(species){if(confirm('現在の試作データを初期化し、新しい個体を生成しますか？')){endPlaySession();state=fresh(species);save();switchPage('garden');showToast('新しいペットを迎えました')}}$('newDog').onclick=()=>reset('dog');$('newCat').onclick=()=>reset('cat');
 let activity='idle',activityEnd=0,toastSpeech,heartUntil=0,playSession=null;
