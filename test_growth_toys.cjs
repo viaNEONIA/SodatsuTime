@@ -17,6 +17,19 @@ applyAway(20*MIN,midnight+90*MIN,false);assert.equal(dog.dailyAway[today].real,6
 renderPraise(midnight+90*MIN);assert($('praiseTitle').textContent.includes('1時間'));assert($('praiseYesterday').textContent.includes('20分'));
 renderPraise(midnight+DAY);assert($('praiseTitle').textContent.includes('0分'));assert($('praiseYesterday').textContent.includes('1時間'));
 const before=JSON.stringify(dog.dailyAway);renderPraise(midnight+DAY);assert.equal(JSON.stringify(dog.dailyAway),before);
+// Week windows share the same unmodified calendar ledger; missing and test-only days are excluded.
+const weekLedger={};const kd=n=>{const d=new Date(midnight);d.setDate(d.getDate()+n);return dayKey(d.getTime())};
+weekLedger[kd(0)]={real:90*MIN,test:360*MIN};
+weekLedger[kd(-1)]={real:30*MIN,test:0};
+weekLedger[kd(-2)]={real:0,test:DAY};
+weekLedger[kd(-7)]={real:120*MIN,test:0};
+const week=weekData(weekLedger,midnight+90*MIN);
+assert.equal(week.days.length,7);assert.equal(week.days[6].key,today);assert(week.days[6].today);assert.equal(week.days[0].key,kd(-6));assert.equal(week.total,120*MIN);assert.equal(week.recorded,2);assert.equal(week.average,60*MIN);assert(week.hasOlder);
+const older=weekData(weekLedger,midnight,1);assert.equal(older.days[6].key,kd(-7));assert.equal(older.total,120*MIN);assert.equal(older.recorded,1);assert(!older.hasOlder);assert.equal(weekData({},midnight).average,null);
+assert.equal(weekData({[today]:{real:0,test:DAY}},midnight).total,0);
+const ledgerBefore=JSON.stringify(weekLedger);state={...dog,dailyAway:weekLedger};renderWeek(midnight);assert($('weekTotal').textContent.includes('2時間'));assert($('weekAvg').textContent.includes('1時間'));assert.equal($('weekNewer').disabled,true);assert.equal($('weekOlder').disabled,false);
+weekOffset=1;renderWeek(midnight);assert($('weekTotal').textContent.includes('2時間'));assert.equal($('weekNewer').disabled,false);assert.equal($('weekOlder').disabled,true);assert.equal(JSON.stringify(weekLedger),ledgerBefore);weekOffset=0;state=dog;
+
 const id=dog.toyCollection[0];assert(generatedToy(id));assert(beginPlay(id));assert.equal(playSession.id,id);assert.equal(playSession.kind,generatedToy(id).kind);assert.equal(dog.toyCollection.length,1);
 endPlaySession();const firstScene=JSON.stringify(dog.diary[0].art);const oldTotal=dog.total;applyAway(360*MIN,midnight+480*MIN,true);assert.equal(dog.total,oldTotal+360);assert.equal(dog.dailyAway[today].test,360*MIN);assert.equal(dog.dailyAway[today].real,60*MIN);assert.equal(dog.toyCollection.length,2);assert.equal(dog.toyCollection[0],id);
 assert(dog.diary.some(e=>JSON.stringify(e.art)===firstScene));assert(validate(dog));
@@ -32,5 +45,5 @@ for(const petData of [dog.pet,cat.pet])for(let day=0;day<100;day++){const start=
 assert(poses.dog.has('dig')&&poses.dog.has('sit')&&poses.dog.has('wag'));assert(poses.cat.has('groom')&&poses.cat.has('loaf')&&poses.cat.has('pounce'));assert(!poses.dog.has('groom')&&!poses.cat.has('dig'));
 for(const seed of [10,20,30])for(const st of [dog,cat]){const r=rand(seed);for(let i=0;i<100;i++){const v=chooseVisualTarget(st,r);assert(SCENE_POSES.includes(v.pose));if(v.id)assert(st.placed.includes(v.id))}}
 state=dog;render();for(let i=0;i<30;i++)frame(1000+i*16);
-console.log('PASS: calendar day boundaries, midnight split, separate simulation, daily praise, cumulative rewards, duplicate-free 128 variants, backup migration, clean refusal, species diary/visual pose coverage, historical scene snapshot, play rendering. Dog poses='+poses.dog.size+' cat poses='+poses.cat.size);
+console.log('PASS: week navigation, recorded-day average, test exclusion, calendar day boundaries, midnight split, separate simulation, daily praise, cumulative rewards, duplicate-free 128 variants, backup migration, clean refusal, species diary/visual pose coverage, historical scene snapshot, play rendering. Dog poses='+poses.dog.size+' cat poses='+poses.cat.size);
 `,sandbox);
