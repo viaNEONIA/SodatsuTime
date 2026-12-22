@@ -23,10 +23,10 @@
 <div class="scene"><canvas id="scene" width="180" height="216" aria-label="ペットが庭で暮らしている様子"></canvas><div id="speech" class="speech"></div><span class="scene-caption" id="sceneCaption">お庭</span></div>
 <p class="visit-label hidden" id="guestLabel"></p><div class="growth"><span>成長度</span><div class="track" role="progressbar" aria-label="成長度" aria-valuemin="0" aria-valuemax="100"><div id="growth" class="fill"></div></div><span id="growthText"></span></div>
 <div class="actions"><button class="action" data-act="feed"><canvas class="glyph" width="24" height="24" data-icon="food"></canvas><b>エサ</b></button><button class="action" data-act="play"><canvas class="glyph" width="24" height="24" data-icon="ball"></canvas><b>遊ぶ</b></button><button class="action" data-act="clean"><canvas class="glyph" width="24" height="24" data-icon="clean"></canvas><b>掃除</b></button></div>
-<div id="toyTray" class="toyTray hidden"><div id="toyChoices" class="toyChoices"></div><div class="row" style="justify-content:space-between;margin-top:7px"><span class="toyGuide" id="toyGuide">おもちゃを選んでください。</span><button id="endPlay" class="button">おしまい</button></div></div><p class="note" id="lastAway"></p><div id="praiseBox" class="panel hidden" style="margin-top:12px;background:#f7f5e9"><h3 id="praiseTitle">今日のお留守番</h3><p id="praiseText"></p><p class="fine" id="praiseMeta"></p><p class="fine" id="praiseYesterday"></p><p class="fine" id="praiseTest"></p></div>
+<div id="toyTray" class="toyTray hidden"><div id="toyChoices" class="toyChoices"></div><div class="row" style="justify-content:space-between;margin-top:7px"><span class="toyGuide" id="toyGuide">おもちゃを選んでください。</span><button id="endPlay" class="button">おしまい</button></div></div><p class="note" id="lastAway"></p><p class="note" id="sleepNotice" hidden>おやすみ中（21:00〜翌7:00）。朝までそっと見守ろう。</p><div id="praiseBox" class="panel hidden" style="margin-top:12px;background:#f7f5e9"><h3 id="praiseTitle">今日のお留守番</h3><p id="praiseText"></p><p class="fine" id="praiseMeta"></p><p class="fine" id="praiseYesterday"></p><p class="fine" id="praiseTest"></p></div>
 </section>
-<section id="journal" class="hidden"><h2>お留守番日記</h2><p class="intro" id="journalIntro"></p><div class="panel" id="dailySummary" style="margin-bottom:12px"><h3>1週間のお留守番</h3><div class="weekNav"><button class="button" id="weekOlder" aria-label="前の7日間">‹ 前へ</button><strong id="weekRange" aria-live="polite"></strong><button class="button" id="weekNewer" aria-label="次の7日間">次へ ›</button></div><div class="weekStats"><div><small>7日間の合計</small><strong id="weekTotal">—</strong></div><div><small>記録日の平均</small><strong id="weekAvg">—</strong></div></div><div class="weekAxis" aria-hidden="true"><span></span><div><span>0</span><span>12</span><span>24時間</span></div><span></span></div><div id="dailyHistory"></div><p class="fine" id="weekNote"></p><p class="fine">このアプリの非表示時間。記録なしの日と試験時間は平均に含めません。</p></div><div id="entries"></div></section>
-<section id="collection" class="hidden"><h2>暮らしの道具</h2><p class="intro" id="collectionIntro"></p><div id="favoriteSummary" class="panel" style="margin-bottom:12px"></div><div id="items" class="items"></div><div class="panel" style="margin-top:16px"><h3>ランダムおもちゃ</h3><p class="fine" id="toyCount"></p><div id="randomToys" class="items" style="max-height:340px;overflow:auto"></div></div><div class="panel" style="margin-top:16px"><h3>お留守番の記録</h3><p id="stats"></p><p class="fine">時間はこのアプリを表示していなかった時間です。</p></div></section>
+<section id="journal" class="hidden"><h2>お留守番日記</h2><p class="intro" id="journalIntro"></p><div class="panel" id="dailySummary" style="margin-bottom:12px"><h3>1週間のお留守番</h3><div class="weekNav"><button class="button" id="weekOlder" aria-label="前の7日間">‹ 前へ</button><strong id="weekRange" aria-live="polite"></strong><button class="button" id="weekNewer" aria-label="次の7日間">次へ ›</button></div><div class="weekStats"><div><small>7日間の合計</small><strong id="weekTotal">—</strong></div><div><small>記録日の平均</small><strong id="weekAvg">—</strong></div></div><div class="weekAxis" aria-hidden="true"><span></span><div><span>0</span><span>12</span><span>24時間</span></div><span></span></div><div id="dailyHistory"></div><p class="fine" id="weekNote"></p><p class="fine">7:00〜21:00のアプリ非表示時間。旧版の記録はそのままです。試験時間・記録なしの日は平均に含めません。</p></div><div id="entries"></div></section>
+<section id="collection" class="hidden"><h2>暮らしの道具</h2><p class="intro" id="collectionIntro"></p><div id="favoriteSummary" class="panel" style="margin-bottom:12px"></div><div id="items" class="items"></div><div class="panel" style="margin-top:16px"><h3>ランダムおもちゃ</h3><p class="fine" id="toyCount"></p><div id="randomToys" class="items" style="max-height:340px;overflow:auto"></div></div><div class="panel" style="margin-top:16px"><h3>お留守番の記録</h3><p id="stats"></p><p class="fine">時間は7:00〜21:00にこのアプリを表示していなかった時間です。旧版の累積記録は保持します。</p></div></section>
 <section id="visits" class="hidden"><h2>おともだち</h2><p class="intro">訪問ファイルで、離れたお庭へ遊びに行こう。</p>
 <div class="panel"><h3>QRコードで交流</h3><p class="fine">ペットの訪問・思い出を、近くの端末とネットなしで交換できます。</p><div class="row"><button class="button primary" id="qrSend">訪問QRを表示</button><button class="button" id="qrScan">カメラで読み取る</button><button class="button" id="qrImage">画像から読み取る</button><input id="qrImageFile" type="file" accept="image/*" hidden></div>
 <p class="fine" id="qrStatus" role="status">相手の画面に表示されたQRコードを読み取ってください。</p>
@@ -37,7 +37,7 @@
 <div class="panel"><h3>お迎え・おかえり</h3><p>訪問ファイル、または相手から届いた思い出ファイルを読み込みます。</p><button class="button primary" id="receiveVisit">ファイルを読み込む</button><input type="file" id="visitFile" accept=".json,application/json" hidden><p id="visitStatus" class="fine" role="status"></p><div id="activeGuest"></div></div>
 <div class="panel"><h3>持ち帰りの思い出</h3><p class="fine">お見送りした相手に思い出ファイルを送れます。</p><div id="returnList"></div></div>
 <h3>出会ったペット</h3><div id="friendList" class="visit-list"></div></section>
-<section id="settings" class="hidden"><h2>設定</h2><p class="intro">ペットと暮らしの管理</p><div class="panel"><h3>ペット</h3><div class="setting"><label for="petInput">名前</label><input id="petInput" maxlength="20"></div><button class="button" id="rename">名前を保存</button></div><div class="panel"><h3>データ</h3><p id="storageMode">保存方式を確認中…</p><p id="persistentStatus">保存データの保護：確認中</p><button class="button" id="persist">永続保存を要求</button><p class="fine">ブラウザのデータ消去に備え、定期的にバックアップしてください。</p><div class="row"><button class="button" id="backup">バックアップ書出し</button><button class="button" id="restore">復元</button><input type="file" id="file" accept=".json,application/json" hidden></div></div><div class="panel"><h3>アプリのインストール</h3><p id="pwaStatus">確認中…</p><div class="row"><button class="button primary" id="installApp" disabled>インストール</button><button class="button" id="checkUpdate" disabled>更新を確認</button><button class="button" id="updateApp" disabled>更新を適用</button></div><p class="fine" id="updateStatus" role="status">更新機能を準備しています…</p><p class="fine" id="installHint">ブラウザのメニューからホーム画面に追加できます。</p></div><div class="panel dev"><h3>開発・試験用</h3><p>非表示時間を加算して成長・日記・解除を確認します。実際の計測値ではありません。</p><div class="row" id="sim"><button class="button" data-min="30">＋30分</button><button class="button" data-min="480">＋8時間</button><button class="button" data-min="10080">＋7日</button></div><p>犬・猫の見た目を試すため、別個体を作成できます。現在の育成は初期化されます。</p><div class="row"><button class="button" id="newDog">犬で初期化</button><button class="button" id="newCat">猫で初期化</button></div></div><p class="fine">Phase 5.2 v0.9.2 ・ 週間お留守番</p></section>
+<section id="settings" class="hidden"><h2>設定</h2><p class="intro">ペットと暮らしの管理</p><div class="panel"><h3>ペット</h3><div class="setting"><label for="petInput">名前</label><input id="petInput" maxlength="20"></div><button class="button" id="rename">名前を保存</button></div><div class="panel"><h3>データ</h3><p id="storageMode">保存方式を確認中…</p><p id="persistentStatus">保存データの保護：確認中</p><button class="button" id="persist">永続保存を要求</button><p class="fine">ブラウザのデータ消去に備え、定期的にバックアップしてください。</p><div class="row"><button class="button" id="backup">バックアップ書出し</button><button class="button" id="restore">復元</button><input type="file" id="file" accept=".json,application/json" hidden></div></div><div class="panel"><h3>アプリのインストール</h3><p id="pwaStatus">確認中…</p><div class="row"><button class="button primary" id="installApp" disabled>インストール</button><button class="button" id="checkUpdate" disabled>更新を確認</button><button class="button" id="updateApp" disabled>更新を適用</button></div><p class="fine" id="updateStatus" role="status">更新機能を準備しています…</p><p class="fine" id="installHint">ブラウザのメニューからホーム画面に追加できます。</p></div><div class="panel dev"><h3>開発・試験用</h3><p>過去の時間を試験加算します。21時〜翌7時は加算されません。実際の計測値ではありません。</p><div class="row" id="sim"><button class="button" data-min="30">＋30分</button><button class="button" data-min="480">＋8時間</button><button class="button" data-min="10080">＋7日</button></div><p>犬・猫の見た目を試すため、別個体を作成できます。現在の育成は初期化されます。</p><div class="row"><button class="button" id="newDog">犬で初期化</button><button class="button" id="newCat">猫で初期化</button></div></div><p class="fine">Phase 5.3 v0.9.3 ・ 夜間のおやすみ</p></section>
 </main>
 <nav class="nav" aria-label="画面切替">
 <button data-page="garden" class="active"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10H3zM9 21v-7h6v7"/></svg>お庭</button>
@@ -72,21 +72,31 @@ function validPraise(v){return v===undefined||v===null||!!v&&['hours','continuou
 function dayKey(at){const d=new Date(at);return String(d.getFullYear()).padStart(4,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function previousDay(at){const d=new Date(at);d.setDate(d.getDate()-1);return dayKey(d.getTime())}
 function validDailyAway(v){return v===undefined||!!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length<=365&&Object.entries(v).every(([k,r])=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&!!r&&['real','test'].every(f=>Number.isFinite(r[f])&&r[f]>=0&&r[f]<=2*DAY))}
-function addDailyAway(s,start,end,sim){
- if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start)return;
- const ledger=s.dailyAway??(s.dailyAway={}),field=sim?'test':'real';
- // Only retain the most recent 365 dates; do not iterate unbounded old intervals.
- let cursor=Math.max(start,end-366*DAY);
+// Local calendar awake windows. Never count the overnight interval, even across many dates.
+const WAKE_HOUR=7,SLEEP_HOUR=21;
+function isSleepTime(at=Date.now()){const h=new Date(at).getHours();return h<WAKE_HOUR||h>=SLEEP_HOUR}
+function awakeSegments(start,end){
+ if(!Number.isFinite(start)||!Number.isFinite(end)||!Number.isFinite(new Date(end).getTime())||end<=start)return [];
+ const out=[];let cursor=Math.max(0,start);
  while(cursor<end){
-  const date=new Date(cursor),key=dayKey(cursor),dayStart=new Date(cursor);
-  dayStart.setHours(0,0,0,0);date.setHours(24,0,0,0);
-  const next=Math.min(end,date.getTime());if(!Number.isFinite(next)||next<=cursor)break;
-  const r=ledger[key]??(ledger[key]={real:0,test:0});
-  r[field]=Math.min(date.getTime()-dayStart.getTime(),r[field]+next-cursor);
-  cursor=next;
+  const day=new Date(cursor),wake=new Date(cursor),sleep=new Date(cursor);
+  day.setHours(24,0,0,0);wake.setHours(WAKE_HOUR,0,0,0);sleep.setHours(SLEEP_HOUR,0,0,0);
+  const a=Math.max(cursor,wake.getTime()),b=Math.min(end,sleep.getTime());
+  if(b>a)out.push({start:a,end:b,key:dayKey(cursor),capacity:sleep.getTime()-wake.getTime()});
+  const next=Math.min(end,day.getTime());if(!Number.isFinite(next)||next<=cursor)break;cursor=next;
  }
- const dates=Object.keys(ledger).sort();for(const k of dates.slice(0,Math.max(0,dates.length-365)))delete ledger[k];
+ return out
 }
+function recordAwakeSegments(s,segments,sim){
+ const ledger=s.dailyAway??(s.dailyAway={}),field=sim?'test':'real';
+ for(const seg of segments.slice(-365)){
+  const r=ledger[seg.key]??(ledger[seg.key]={real:0,test:0});
+  // Preserve legacy daily records already above the new daytime cap.
+  r[field]=Math.max(r[field],Math.min(seg.capacity,r[field]+seg.end-seg.start))
+ }
+ const dates=Object.keys(ledger).sort();for(const k of dates.slice(0,Math.max(0,dates.length-365)))delete ledger[k]
+}
+function addDailyAway(s,start,end,sim){recordAwakeSegments(s,awakeSegments(start,end),sim)}
 function fmtDaily(ms){const m=Math.floor(ms/MIN);return m>=60?Math.floor(m/60)+'時間 '+m%60+'分':m+'分'}
 function dailyPraise(ms){const minutes=Math.floor(ms/MIN),hours=fullHours(minutes);if(hours>0)return hours+'時間分、離れて過ごせたね。おつかれさま！';if(minutes>0)return '少しずつ、自分の時間をつくれたね。';return '自分のペースで、お留守番から始めよう。'}
 function fresh(species){const seed=crypto.getRandomValues(new Uint32Array(1))[0],r=rand(seed);species=species|| (r()<.5?'dog':'cat');const type=Math.floor(r()*TYPES[species].length);return {version:1,pet:{id:crypto.getRandomValues(new Uint32Array(2)).join('-'),seed,species,type,name:NAMES[species][type],personality:PERSONAL[Math.floor(r()*4)]},total:0,best:0,last:0,unlocks:[],placed:[],uses:{},lastFedAt:null,toyCollection:[],lastPraise:null,dailyAway:{},visits:emptyVisits(),diary:[],unread:false,care:{food:70,fun:70,dirt:0},hiddenAt:null,stamp:Date.now()}}
@@ -206,7 +216,7 @@ async function boot(){
  if(!await loadState()){$('bootMessage').textContent='育成データを読み取れませんでした。元のデータを上書きしていません。バックアップを確保したうえで、ブラウザを開き直してください。';return}
  ready=true;$('bootBlock').classList.add('hidden');
  if(document.hidden)hide();else if(state.hiddenAt!==null)resume();else{save();render()}
- setInterval(()=>{if(ready&&!blocked&&!document.hidden&&renderedDay!==dayKey(Date.now()))renderPraise()},30000);
+ setInterval(()=>{if(ready&&!blocked&&!document.hidden){const now=Date.now();if(renderedDay!==dayKey(now)||renderedSleep!==isSleepTime(now))renderPraise(now)}},1000);
  requestAnimationFrame(frame)
 }
 function fmt(m){m=Math.floor(m);if(m>=1440)return Math.floor(m/1440)+'日 '+Math.floor(m%1440/60)+'時間';if(m>=60)return Math.floor(m/60)+'時間 '+m%60+'分';return m+'分'}
@@ -321,10 +331,11 @@ function simulateDiarySegment(segment,pet,placed,recent,localSeen,uses={}){
  return records;
 }
 function applyAway(ms,end=Date.now(),sim=false){
- if(!Number.isFinite(ms)||ms<=0)return;
- const min=ms/MIN,oldLife=life(state.total),placedBefore=new Set(state.placed);
+ if(!Number.isFinite(ms)||ms<=0)return 0;
+ const allSegments=awakeSegments(end-ms,end),activeMs=allSegments.reduce((sum,s)=>sum+s.end-s.start,0),min=activeMs/MIN,oldTotal=state.total,oldLife=life(state.total),placedBefore=new Set(state.placed);
+ if(activeMs<=0){state.last=0;save();return 0}
  migrate(state);
- state.total+=min;state.last=min;state.best=Math.max(state.best,min);addDailyAway(state,end-ms,end,sim);const newToys=replenishToys(state);
+ state.total+=min;state.last=min;state.best=Math.max(state.best,min);recordAwakeSegments(state,allSegments,sim);const newToys=replenishToys(state);
  state.care.food=Math.max(0,state.care.food-min/15);state.care.fun=Math.max(0,state.care.fun-min/300);state.care.dirt=Math.min(100,state.care.dirt+min/90);
  // Unlock only after reconstructing the absence environment: newly obtained objects cannot appear in its history.
  const rewards=[];for(const u of UNLOCKS){if(min>=u.t&&!state.unlocks.includes(u.id)){state.unlocks.push(u.id);state.placed.push(u.id);rewards.push(u.n)}}
@@ -332,7 +343,7 @@ function applyAway(ms,end=Date.now(),sim=false){
  if(min>=15||rewards.length){
   const previous=state.diary.slice(0,5).flatMap(e=>Array.isArray(e.events)?e.events:[]);
   const recent=previous.map(e=>e.actionId);recent.texts=previous.map(e=>e.text);
-  const segments=diarySegments(end-ms,end),localSeen=[];
+  const segments=allSegments.slice(-365),localSeen=[];let elapsed=activeMs-segments.reduce((sum,s)=>sum+s.end-s.start,0);
   segments.forEach((segment,i)=>{
    // Limit repeat penalty to the most recent few entries, not the whole pet's life.
    if(localSeen.length>18)localSeen.splice(0,localSeen.length-18);
@@ -344,12 +355,12 @@ function applyAway(ms,end=Date.now(),sim=false){
    if(state.visits.guest)notes.push(state.visits.guest.visitor.pet.name+'と一緒にお留守番しました。');
    const text=records.map(e=>PERIODS[e.period]+'｜'+e.text).concat(notes).join('\n');
    const photoEvent=choosePhoto(records,state.pet,state.diary.slice(0,8).map(e=>e.art?.actionId));
-   const art={version:1,pet:{...state.pet},total:Math.max(0,state.total-min+(photoEvent.at-(end-ms))/MIN),actionId:photoEvent.actionId,at:photoEvent.at,scene:photoScene(photoEvent,state.pet)};
-   state.diary.unshift({id:Math.random().toString(36).slice(2),date:segment.end-1,minutes:(segment.end-segment.start)/MIN,text,events:records,environment:[...placedBefore],art,notes,rewards:final?rewards:[],sim,favorite:false})
+   const art={version:1,pet:{...state.pet},total:Math.max(0,oldTotal+(elapsed+photoEvent.at-segment.start)/MIN),actionId:photoEvent.actionId,at:photoEvent.at,scene:photoScene(photoEvent,state.pet)};
+   state.diary.unshift({id:Math.random().toString(36).slice(2),date:segment.end-1,minutes:(segment.end-segment.start)/MIN,text,events:records,environment:[...placedBefore],art,notes,rewards:final?rewards:[],sim,favorite:false});elapsed+=segment.end-segment.start
   });
   state.diary=state.diary.slice(0,365);state.unread=true;
  }
- save()
+ save();return activeMs
 }
 function resume(){if(!ready||blocked)return;if(state.hiddenAt!==null){const t=state.hiddenAt;state.hiddenAt=null;applyAway(Math.max(0,Date.now()-t));save()}render()}
 function hide(){stopQRScan();if(!ready||blocked)return;endPlaySession();if(state.hiddenAt===null){state.hiddenAt=Date.now();save()}}
@@ -380,15 +391,16 @@ function drawGeneratedToy(ctx,g,x,y,scale=1){
  ctx.restore()
 }
 for(const c of document.querySelectorAll('[data-icon]'))icon(c.getContext('2d'),c.dataset.icon,0,0);
-function render(){const p=state.pet;$('petName').textContent=p.name;$('petType').textContent=TYPES[p.species][p.type][0]+' ・ '+p.personality;$('stage').textContent=life(state.total);$('growth').style.width=progress(state.total)+'%';$('growthText').textContent=progress(state.total)+'%';document.querySelector('.track').setAttribute('aria-valuenow',progress(state.total));$('lastAway').textContent=state.last>=1?'前回のお留守番：'+fmt(state.last):'あなたが離れている間に、少しずつ成長します。';$('unread').classList.toggle('hidden',!state.unread);$('journalIntro').textContent=p.name+'が過ごした小さな時間';$('entries').replaceChildren();if(!state.diary.length){const d=document.createElement('div');d.className='panel empty';d.textContent='15分以上離れて過ごすと、日記が届きます。';$('entries').append(d)}for(const e of state.diary){const d=document.createElement('article');d.className='panel';const meta=document.createElement('div');meta.className='meta';meta.textContent=new Date(e.date).toLocaleDateString('ja-JP')+' ・ '+fmt(e.minutes)+(e.sim?' ・ 試験':'')+(e.art?.guest?' ・ 交流':'');const t=document.createElement('p');t.textContent=e.text;d.append(meta);attachDiaryArt(d,e,e===state.diary[0]&&!$('journal').classList.contains('hidden'));d.append(t);if(Array.isArray(e.events)){const used=[...new Set(e.events.map(v=>v.objectId).filter(Boolean))];if(used.length){const caption=document.createElement('div');caption.className='fine';caption.textContent='使った道具：'+used.map(id=>UNLOCKS.find(u=>u.id===id)?.n||id).join('、');d.append(caption)}}for(const reward of e.rewards){const b=document.createElement('span');b.className='tag';b.textContent='解除：'+reward;d.append(b)}const fav=document.createElement('button');fav.className='button';fav.style.marginTop='9px';fav.textContent=e.favorite?'★ お気に入り':'☆ お気に入り';fav.addEventListener('click',()=>{e.favorite=!e.favorite;save();render()});d.append(fav);$('entries').append(d)}
+function render(){const p=state.pet;$('petName').textContent=p.name;$('petType').textContent=TYPES[p.species][p.type][0]+' ・ '+p.personality;$('stage').textContent=life(state.total);$('growth').style.width=progress(state.total)+'%';$('growthText').textContent=progress(state.total)+'%';document.querySelector('.track').setAttribute('aria-valuenow',progress(state.total));$('lastAway').textContent=state.last>=1?'前回のお留守番（起きていた時間）：'+fmt(state.last):'あなたが離れている間に、少しずつ成長します。';$('unread').classList.toggle('hidden',!state.unread);$('journalIntro').textContent=p.name+'が過ごした小さな時間';$('entries').replaceChildren();if(!state.diary.length){const d=document.createElement('div');d.className='panel empty';d.textContent='15分以上離れて過ごすと、日記が届きます。';$('entries').append(d)}for(const e of state.diary){const d=document.createElement('article');d.className='panel';const meta=document.createElement('div');meta.className='meta';meta.textContent=new Date(e.date).toLocaleDateString('ja-JP')+' ・ '+fmt(e.minutes)+(e.sim?' ・ 試験':'')+(e.art?.guest?' ・ 交流':'');const t=document.createElement('p');t.textContent=e.text;d.append(meta);attachDiaryArt(d,e,e===state.diary[0]&&!$('journal').classList.contains('hidden'));d.append(t);if(Array.isArray(e.events)){const used=[...new Set(e.events.map(v=>v.objectId).filter(Boolean))];if(used.length){const caption=document.createElement('div');caption.className='fine';caption.textContent='使った道具：'+used.map(id=>UNLOCKS.find(u=>u.id===id)?.n||id).join('、');d.append(caption)}}for(const reward of e.rewards){const b=document.createElement('span');b.className='tag';b.textContent='解除：'+reward;d.append(b)}const fav=document.createElement('button');fav.className='button';fav.style.marginTop='9px';fav.textContent=e.favorite?'★ お気に入り':'☆ お気に入り';fav.addEventListener('click',()=>{e.favorite=!e.favorite;save();render()});d.append(fav);$('entries').append(d)}
 const favorite=favoriteObject(state),favPanel=$('favoriteSummary');favPanel.replaceChildren();const favTitle=document.createElement('h3');favTitle.textContent=p.name+'のお気に入り';const favNote=document.createElement('p');favNote.textContent=favorite?UNLOCKS.find(u=>u.id===favorite).n+(state.placed.includes(favorite)?' ・ 配置中':' ・ 収納中'):'まだ探索中です。お留守番で少しずつ好みが育ちます。';favPanel.append(favTitle,favNote);$('items').replaceChildren();$('collectionIntro').textContent='アプリを離れて過ごした時間で解除。道具を押すと配置・収納できます。';for(const u of UNLOCKS){const unlocked=state.unlocks.includes(u.id),placed=state.placed.includes(u.id);const b=document.createElement('button');b.className='item'+(unlocked?'':' locked');b.disabled=!unlocked;const c=document.createElement('canvas');c.width=c.height=24;icon(c.getContext('2d'),u.id,0,0);const l=document.createElement('div'),title=document.createElement('strong'),small=document.createElement('small');title.textContent=u.n;small.textContent=unlocked?(placed?'配置中':'収納中')+(u.id===favorite?' ・ ★':'')+(state.uses?.[u.id]?' ・ '+state.uses[u.id]+'回の記録':''):fmt(u.t);l.append(title,small);b.append(c,l);b.addEventListener('click',()=>{state.placed=placed?state.placed.filter(x=>x!==u.id):[...state.placed,u.id];save();render();showToast(placed?'収納しました':'配置しました')});$('items').append(b)}$('stats').textContent='累積：'+fmt(state.total)+'\n最長連続：'+fmt(state.best)+'\n道具：'+state.unlocks.length+' / '+UNLOCKS.length;$('petInput').value=p.name;renderToyCollection();renderPraise();renderVisits();updateStorageStatus()}
-let renderedDay='';
+let renderedDay='',renderedSleep=null;
+function syncSleepUI(now=Date.now()){const asleep=isSleepTime(now);if(renderedSleep===asleep)return;renderedSleep=asleep;$('sleepNotice').hidden=!asleep;document.querySelectorAll('[data-act]').forEach(b=>b.disabled=asleep);if(asleep){endPlaySession();activity='idle';visualTarget=null;heartUntil=0;$('speech').classList.remove('show')}else{visualTarget=null}}
 function renderPraise(now=Date.now()){
- const key=dayKey(now),ledger=state.dailyAway||{},today=ledger[key]||{real:0,test:0},yesterday=ledger[previousDay(now)];renderedDay=key;
+ const key=dayKey(now),ledger=state.dailyAway||{},today=ledger[key]||{real:0,test:0},yesterday=ledger[previousDay(now)];renderedDay=key;syncSleepUI(now);
  $('praiseBox').classList.remove('hidden');
  $('praiseTitle').textContent='今日のお留守番：'+fmtDaily(today.real);
- $('praiseText').textContent=dailyPraise(today.real);
- $('praiseMeta').textContent=key.replaceAll('-','/')+' ・ 0時からのアプリ非表示時間';
+ $('praiseText').textContent=isSleepTime(now)?'ペットもおやすみ中。夜は時間を加算しません。':dailyPraise(today.real);
+ $('praiseMeta').textContent=key.replaceAll('-','/')+' ・ 7:00〜21:00のアプリ非表示時間';
  $('praiseYesterday').textContent=yesterday?.real>0?'昨日：'+fmtDaily(yesterday.real)+'　'+dailyPraise(yesterday.real):'';
  $('praiseTest').textContent=today.test>0?'試験加算（別集計）：'+fmtDaily(today.test)+'　'+dailyPraise(today.test):'';
  renderWeek(now)
@@ -438,7 +450,7 @@ document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>switchPage(b.d
 $('rename').onclick=()=>{const n=$('petInput').value.trim();if(n){state.pet.name=n;save();render();showToast('名前を保存しました')}};
 $('backup').onclick=()=>{const a=document.createElement('a');const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='sodatsu-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('restore').onclick=()=>$('file').click();$('file').onchange=async()=>{try{const f=$('file').files[0];if(!f||f.size>10000000)throw Error();const v=JSON.parse(await f.text());if(!validate(v))throw Error();if(confirm('現在の育成データを置き換えますか？')){endPlaySession();state=migrate(v);weekOffset=0;state.hiddenAt=null;save();render();showToast('復元しました')}}catch{showToast('対応するバックアップではありません')}finally{$('file').value=''}};
-$('sim').onclick=e=>{const n=Number(e.target.dataset.min);if(n>0){applyAway(n*MIN,Date.now(),true);render();showToast(fmt(n)+'を試験加算しました')}};
+$('sim').onclick=e=>{const n=Number(e.target.dataset.min);if(n>0){const counted=applyAway(n*MIN,Date.now(),true);render();showToast(counted>0?fmtDaily(counted)+'を試験加算しました':'おやすみ時間のため加算なし')}};
 function reset(species){if(confirm('現在の試作データを初期化し、新しい個体を生成しますか？')){endPlaySession();state=fresh(species);save();switchPage('garden');showToast('新しいペットを迎えました')}}$('newDog').onclick=()=>reset('dog');$('newCat').onclick=()=>reset('cat');
 let activity='idle',activityEnd=0,toastSpeech,heartUntil=0,playSession=null;
 const VISIT_ACTIONS=['greet','play','nap','explore'];
@@ -623,17 +635,20 @@ const PLAY_TOYS=[{id:'ball',n:'ボール'},{id:'rope',n:'ロープ'},{id:'toy',n
 const PLAY_STYLE={活発:{speed:33,delay:0,gap:10},おっとり:{speed:13,delay:650,gap:15},好奇心旺盛:{speed:23,delay:350,gap:12},社交的:{speed:25,delay:120,gap:11}};
 function canFeed(s,now){return s.care.food<85&&(s.lastFedAt==null||now-s.lastFedAt>=30000||now<s.lastFedAt)}
 function feedPet(now=Date.now(),visualNow=performance.now()){
+ if(isSleepTime(now)){showToast("おやすみ中です");return false}
  endPlaySession();
  if(!canFeed(state,now)){activity='reject';activityEnd=visualNow+2200;react('reject',visualNow);return false}
  state.care.food=Math.min(100,state.care.food+25);state.lastFedAt=now;activity='feed';activityEnd=visualNow+3200;react('feed',visualNow);save();render();return true
 }
 function ownedToyDef(id){return PLAY_TOYS.find(t=>t.id===id)||(state.toyCollection.includes(id)?generatedToy(id):null)}
 function showToyChoices(){
+ if(isSleepTime()){showToast("おやすみ中です");return}
  $('toyTray').classList.remove('hidden');const root=$('toyChoices');root.replaceChildren();
  for(const def of PLAY_TOYS){const b=document.createElement('button');b.className='toyChoice'+(playSession?.id===def.id?' active':'');b.disabled=!!def.unlock&&!state.unlocks.includes(def.unlock);b.setAttribute('aria-pressed',String(playSession?.id===def.id));const c=document.createElement('canvas');c.width=c.height=24;icon(c.getContext('2d'),def.id,0,0);const label=document.createElement('span');label.textContent=def.n+(b.disabled?'（未解除）':'');b.append(c,label);b.onclick=()=>beginPlay(def.id);root.append(b)}
  if(state.toyCollection.length){const select=document.createElement('select');select.className='toyChoice';select.setAttribute('aria-label','ランダムおもちゃを選ぶ');select.style.maxWidth='100%';const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='コレクションから選ぶ';select.append(placeholder);for(const id of [...state.toyCollection].reverse()){const o=document.createElement('option');o.value=id;o.textContent=generatedToy(id).n;select.append(o)}select.value=state.toyCollection.includes(playSession?.id)?playSession.id:'';select.onchange=()=>{if(select.value)beginPlay(select.value)};root.append(select)}
 }
-function beginPlay(id,now=performance.now()){
+function beginPlay(id,now=performance.now(),wallNow=Date.now()){
+ if(isSleepTime(wallNow)){showToast("おやすみ中です");return false}
  const def=ownedToyDef(id);if(!def||def.unlock&&!state.unlocks.includes(def.unlock))return false;
  activity='play';activityEnd=now+25000;visualTarget=null;
  playSession={id,kind:def.kind||id,x:Math.max(20,Math.min(160,x+heading*28)),y:Math.max(90,Math.min(197,y)),drag:null,movedAt:now-1000,chaseAfter:now+PLAY_STYLE[state.pet.personality].delay,lastCatch:now-5000,petId:state.pet.id};
@@ -652,7 +667,8 @@ document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
  if(act==='play'){showToyChoices();return}
  cleanGarden()
 });
-function cleanGarden(now=performance.now()){
+function cleanGarden(now=performance.now(),wallNow=Date.now()){
+ if(isSleepTime(wallNow)){showToast('おやすみ中です');return false}
  if(state.care.dirt<1){showToast('お庭はまだきれいです');return false}
  endPlaySession();state.care.dirt=0;activity='clean';activityEnd=now+2600;react('clean',now);save();render();return true
 }
@@ -819,7 +835,7 @@ function canvasPoint(e){const r=canvas.getBoundingClientRect();return {x:(e.clie
 function clampToy(pos){return {x:Math.max(17,Math.min(163,pos.x)),y:Math.max(88,Math.min(197,pos.y))}}
 function moveToy(pos,now=performance.now()){if(!playSession)return;const q=clampToy(pos);if(Math.hypot(q.x-playSession.x,q.y-playSession.y)>3){playSession.x=q.x;playSession.y=q.y;playSession.movedAt=now;activityEnd=now+25000}}
 canvas.addEventListener('pointerdown',e=>{
- if(!ready||blocked)return;const q=canvasPoint(e);
+ if(!ready||blocked||isSleepTime())return;const q=canvasPoint(e);
  if(playSession&&Math.hypot(q.x-playSession.x,q.y-playSession.y)<20){playSession.drag=e.pointerId;playSession.chaseAfter=performance.now()+PLAY_STYLE[state.pet.personality].delay;canvas.setPointerCapture(e.pointerId);e.preventDefault();return}
  if(Math.abs(q.x-x)<22&&Math.abs(q.y-y)<23){if(!playSession){activity='happy';activityEnd=performance.now()+2200;visualTarget=null}react('pet');e.preventDefault()}
 });
@@ -854,8 +870,19 @@ function visitMotion(dt,now){
  const pose=social?{greet:'sniff',play:'play',nap:'sleep',explore:'explore'}[v.action]:'sniff';
  return {v,view:g.visitor,pose,moving:false,label:social?VISIT_NAMES[v.action]:'お庭を探索'}
 }
-function frame(now){
+function drawNightScene(now){
+ background(state,ctx,false);
+ const location=state.placed.includes('bed')?OBJECT_LAYOUT.bed.target:state.placed.includes('cushion')?OBJECT_LAYOUT.cushion.target:[88,150];
+ const [sx,sy]=location;pet(sx,sy,1,0,state.pet.species==='cat'?'curl':'sleep');
+ const guest=state.visits.guest;if(guest)pet(Math.min(155,sx+40),Math.min(196,sy+5),-1,0,guest.visitor.pet.species==='cat'?'curl':'sleep',guest.visitor);
+ ctx.save();ctx.globalAlpha=.35;paint(0,0,180,216,'#253b65');ctx.restore();
+ paint(151,8,9,9,'#f4e8aa');paint(155,6,7,7,'#8babae');paint(116,14,1,2,'#f8edc5');paint(133,5,2,1,'#f8edc5');
+ if(Math.floor(now/700)%2===0)gestureEffect(ctx,'sleep','sleep',sx,sy,1,0);
+ $('sceneCaption').textContent='おやすみ中（21:00〜7:00）';
+}
+function frame(now,wallNow=Date.now()){
  if(ready&&!blocked&&!document.hidden&&!$('garden').classList.contains('hidden')){
+  if(renderedSleep!==isSleepTime(wallNow))renderPraise(wallNow);if(isSleepTime(wallNow)){drawNightScene(now);lastFrame=now;requestAnimationFrame(frame);return}
   const dt=Math.min(.06,Math.max(0,(now-lastFrame)/1000));phase+=dt;
   if(playSession&&playSession.petId!==state.pet.id)endPlaySession();
   if(now>activityEnd&&activity!=='idle'){endPlaySession();activity='idle';visualTarget=null}
