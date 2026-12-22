@@ -13,15 +13,15 @@ vm.runInContext(`
   const decoded=jsQR(pixels,w,w);assert(decoded,'actual QR matrix must decode');assert.equal(decoded.data,code);
   const out=decodeVisitQR(decoded.data);assert.deepEqual(out,v);return out
  }
- const a=fresh('dog'),b=fresh('cat');a.pet.name='こむぎ🐕';b.pet.name='すず🐈';a.total=731.123;b.total=2300;b.placed=['ball','bed'];b.unlocks=['ball','bed'];
- const original=JSON.stringify({pet:a.pet,total:a.total,care:a.care});
- const inv=inviteFor(a);a.visits.outgoing.push(inv);const i=realRoundTrip(inv);
+ const a=fresh('dog'),b=fresh('cat');a.pet.name='こむぎ🐕';b.pet.name='すず🐈';a.total=731.123;a.growthMinutes=1169.7968;b.total=2300;b.growthMinutes=3680;b.placed=['ball','bed'];b.unlocks=['ball','bed'];
+ const original=JSON.stringify({pet:a.pet,total:a.total,growth:a.growthMinutes,care:a.care});
+ const inv=inviteFor(a);a.visits.outgoing.push(inv);const i=realRoundTrip(inv);assert.equal(i.visitor.total,a.growthMinutes);
  state=a;ready=true;assert.throws(()=>qrPreview(i),/自分/);
  state=b;assert(qrPreview(i));assert.equal(state.visits.guest,null);$('qrAccept').onclick();assert.equal(state.visits.guest.visitor.pet.id,a.pet.id);
  const receipt=finishVisit(b,Date.now(),()=>0.5);const r=realRoundTrip(receipt);
  assert.throws(()=>qrPreview(r),/自分宛て/);assert.throws(()=>qrPreview(i),/使用済み/);
- state=a;assert(qrPreview(r));$('qrAccept').onclick();assert.equal(a.visits.friends[0].pet.id,b.pet.id);assert.equal(a.diary[0].art.guest.pet.id,b.pet.id);
- assert.throws(()=>qrPreview(r),/受取済み/);assert.equal(JSON.stringify({pet:a.pet,total:a.total,care:a.care}),original);assert(validate(a));assert(validate(b));
+ state=a;assert(qrPreview(r));$('qrAccept').onclick();assert.equal(a.visits.friends[0].pet.id,b.pet.id);assert.equal(a.diary[0].art.guest.pet.id,b.pet.id);assert.equal(a.diary[0].art.guest.total,b.growthMinutes);
+ assert.throws(()=>qrPreview(r),/受取済み/);assert.equal(JSON.stringify({pet:a.pet,total:a.total,growth:a.growthMinutes,care:a.care}),original);assert(validate(a));assert(validate(b));
  for(const bad of ['https://example.com','SDT1:!', 'SDT1:'+ 'A'.repeat(2000),'SDT1:e30'])assert.throws(()=>decodeVisitQR(bad));
  const long=fresh('cat');long.pet.name='🐈'.repeat(40);realRoundTrip(inviteFor(long));
  let st=0;qrStream={getTracks:()=>[{stop:()=>st++}]};stopQRScan();assert.equal(st,1);assert.equal(qrStream,null);
