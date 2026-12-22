@@ -27,11 +27,12 @@
 <section id="journal" class="hidden"><h2>お留守番日記</h2><p class="intro" id="journalIntro"></p><div id="entries"></div></section>
 <section id="collection" class="hidden"><h2>暮らしの道具</h2><p class="intro" id="collectionIntro"></p><div id="favoriteSummary" class="panel" style="margin-bottom:12px"></div><div id="items" class="items"></div><div class="panel" style="margin-top:16px"><h3>お留守番の記録</h3><p id="stats"></p><p class="fine">時間はこのアプリを表示していなかった時間です。</p></div></section>
 <section id="visits" class="hidden"><h2>おともだち</h2><p class="intro">訪問ファイルで、離れたお庭へ遊びに行こう。</p>
+<div class="panel"><h3>同じWi-Fiで交流</h3><p class="fine">PCでLAN交流サーバーを起動し、そのアドレスを入力してください。部屋コードは相手と共有します。</p><label class="fine" for="lanAddress">サーバーのアドレス</label><input id="lanAddress" type="url" inputmode="url" placeholder="http://192.168.1.10:8765" autocomplete="off" style="width:100%;margin:6px 0;padding:9px;border:1px solid var(--line);border-radius:8px"><div class="row"><button class="button primary" id="lanSend">LANで遊びに行く</button><button class="button" id="lanReceive">LANで受け取る</button></div><p class="fine" id="lanStatus" role="status">信頼できる自宅のネットワークでのみ使用してください。</p><div id="lanPending" class="hidden"><p id="lanPreview"></p><div class="row"><button class="button primary" id="lanAccept">受け入れる</button><button class="button" id="lanReject">取り消す</button></div></div><p class="fine">画面の連携ができない場合も、サーバー画面からJSONを保存・読み込みできます。</p><a class="fine" href="https://github.com/viaNEONIA/SodatsuTime#lan交流の使い方" target="_blank" rel="noopener">サーバーの準備方法</a></div>
 <div class="panel"><h3>遊びに行く</h3><p>自分のペットの訪問ファイルを相手に送ります。元のペットはそのまま残ります。</p><button class="button primary" id="sendVisit">訪問ファイルを作成</button><p class="fine">送ったファイルは相手のアプリで読み込めます。</p><div id="outgoingList"></div></div>
 <div class="panel"><h3>お迎え・おかえり</h3><p>訪問ファイル、または相手から届いた思い出ファイルを読み込みます。</p><button class="button primary" id="receiveVisit">ファイルを読み込む</button><input type="file" id="visitFile" accept=".json,application/json" hidden><p id="visitStatus" class="fine" role="status"></p><div id="activeGuest"></div></div>
 <div class="panel"><h3>持ち帰りの思い出</h3><p class="fine">お見送りした相手に思い出ファイルを送れます。</p><div id="returnList"></div></div>
 <h3>出会ったペット</h3><div id="friendList" class="visit-list"></div></section>
-<section id="settings" class="hidden"><h2>設定</h2><p class="intro">ペットと暮らしの管理</p><div class="panel"><h3>ペット</h3><div class="setting"><label for="petInput">名前</label><input id="petInput" maxlength="20"></div><button class="button" id="rename">名前を保存</button></div><div class="panel"><h3>データ</h3><p id="storageMode">保存方式を確認中…</p><p id="persistentStatus">保存データの保護：確認中</p><button class="button" id="persist">永続保存を要求</button><p class="fine">ブラウザのデータ消去に備え、定期的にバックアップしてください。</p><div class="row"><button class="button" id="backup">バックアップ書出し</button><button class="button" id="restore">復元</button><input type="file" id="file" accept=".json,application/json" hidden></div></div><div class="panel"><h3>アプリのインストール</h3><p id="pwaStatus">確認中…</p><div class="row"><button class="button primary" id="installApp" disabled>インストール</button><button class="button" id="checkUpdate" disabled>更新を確認</button><button class="button" id="updateApp" disabled>更新を適用</button></div><p class="fine" id="updateStatus" role="status">更新機能を準備しています…</p><p class="fine" id="installHint">ブラウザのメニューからホーム画面に追加できます。</p></div><div class="panel dev"><h3>開発・試験用</h3><p>非表示時間を加算して成長・日記・解除を確認します。実際の計測値ではありません。</p><div class="row" id="sim"><button class="button" data-min="30">＋30分</button><button class="button" data-min="480">＋8時間</button><button class="button" data-min="10080">＋7日</button></div><p>犬・猫の見た目を試すため、別個体を作成できます。現在の育成は初期化されます。</p><div class="row"><button class="button" id="newDog">犬で初期化</button><button class="button" id="newCat">猫で初期化</button></div></div><p class="fine">Phase 3 v0.6 ・ ファイル訪問対応</p></section>
+<section id="settings" class="hidden"><h2>設定</h2><p class="intro">ペットと暮らしの管理</p><div class="panel"><h3>ペット</h3><div class="setting"><label for="petInput">名前</label><input id="petInput" maxlength="20"></div><button class="button" id="rename">名前を保存</button></div><div class="panel"><h3>データ</h3><p id="storageMode">保存方式を確認中…</p><p id="persistentStatus">保存データの保護：確認中</p><button class="button" id="persist">永続保存を要求</button><p class="fine">ブラウザのデータ消去に備え、定期的にバックアップしてください。</p><div class="row"><button class="button" id="backup">バックアップ書出し</button><button class="button" id="restore">復元</button><input type="file" id="file" accept=".json,application/json" hidden></div></div><div class="panel"><h3>アプリのインストール</h3><p id="pwaStatus">確認中…</p><div class="row"><button class="button primary" id="installApp" disabled>インストール</button><button class="button" id="checkUpdate" disabled>更新を確認</button><button class="button" id="updateApp" disabled>更新を適用</button></div><p class="fine" id="updateStatus" role="status">更新機能を準備しています…</p><p class="fine" id="installHint">ブラウザのメニューからホーム画面に追加できます。</p></div><div class="panel dev"><h3>開発・試験用</h3><p>非表示時間を加算して成長・日記・解除を確認します。実際の計測値ではありません。</p><div class="row" id="sim"><button class="button" data-min="30">＋30分</button><button class="button" data-min="480">＋8時間</button><button class="button" data-min="10080">＋7日</button></div><p>犬・猫の見た目を試すため、別個体を作成できます。現在の育成は初期化されます。</p><div class="row"><button class="button" id="newDog">犬で初期化</button><button class="button" id="newCat">猫で初期化</button></div></div><p class="fine">Phase 4 v0.7 ・ LAN交流対応</p></section>
 </main>
 <nav class="nav" aria-label="画面切替">
 <button data-page="garden" class="active"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10H3zM9 21v-7h6v7"/></svg>お庭</button>
@@ -372,8 +373,8 @@ function renderVisits(){
  const active=$('activeGuest'),out=$('outgoingList'),returns=$('returnList'),friends=$('friendList');[active,out,returns,friends].forEach(el=>el.replaceChildren());
  if(guest){active.append(petCard(guest.visitor,'訪問中'),visitButton('お庭へ',()=>switchPage('garden')),visitButton('お見送り',()=>{if(confirm(guest.visitor.pet.name+'をお見送りしますか？')){finishVisit(state);save();render();showToast('思い出を日記に残しました')}}))}
  else active.textContent='現在の訪問者はいません。';
- for(const t of v.outgoing){const d=document.createElement('div');d.className='friendCard';const box=document.createElement('div');box.textContent=new Date(t.date).toLocaleDateString('ja-JP')+' の訪問';box.append(document.createElement('br'),visitButton('再保存',()=>downloadVisit(t)),visitButton('記録を削除',()=>{if(confirm('この訪問の思い出は受け取れなくなります。削除しますか？')){v.outgoing=v.outgoing.filter(a=>a.ticket!==t.ticket);save();render()}}));d.append(box);out.append(d)}
- for(const t of v.returns){returns.append(petCard(t.visitor,new Date(t.date).toLocaleDateString('ja-JP')),visitButton('思い出ファイルを保存',()=>downloadVisit(t)))}
+ for(const t of v.outgoing){const d=document.createElement('div');d.className='friendCard';const box=document.createElement('div');box.textContent=new Date(t.date).toLocaleDateString('ja-JP')+' の訪問';box.append(document.createElement('br'),visitButton('再保存',()=>downloadVisit(t)),visitButton('LANで送る',()=>openLan(t)),visitButton('記録を削除',()=>{if(confirm('この訪問の思い出は受け取れなくなります。削除しますか？')){v.outgoing=v.outgoing.filter(a=>a.ticket!==t.ticket);save();render()}}));d.append(box);out.append(d)}
+ for(const t of v.returns){returns.append(petCard(t.visitor,new Date(t.date).toLocaleDateString('ja-JP')),visitButton('思い出ファイルを保存',()=>downloadVisit(t)),visitButton('LANで送り返す',()=>openLan(t)))}
  if(!v.returns.length)returns.textContent='まだ思い出はありません。';
  for(const f of v.friends){const d=document.createElement('div');d.className='panel';d.append(petCard(f,f.count+'回の交流'));friends.append(d)}
  if(!v.friends.length)friends.textContent='まだ出会ったペットはいません。';
@@ -381,6 +382,60 @@ function renderVisits(){
 $('sendVisit').onclick=()=>{if(!ready||blocked)return;if(state.visits.outgoing.length>=MAX_TICKETS){showToast('不要な訪問記録を削除してください');return}const v=inviteFor(state);state.visits.outgoing.unshift(v);save();render();downloadVisit(v);showToast('訪問ファイルを作成しました')};
 $('receiveVisit').onclick=()=>$('visitFile').click();
 $('visitFile').onchange=async()=>{const el=$('visitFile'),status=$('visitStatus');try{const f=el.files[0];if(!f)return;if(f.size>65536)throw Error('ファイルが大きすぎます');const raw=JSON.parse(await f.text());if(!ready||blocked)return;const kind=receiveVisitData(state,raw);save();status.textContent=kind==='guest'?'おともだちが到着しました。':'思い出を受け取りました。';render();if(kind==='guest')switchPage('garden');else showToast(status.textContent)}catch(e){status.textContent=e instanceof SyntaxError?'JSONファイルを読み込めません':e.message;showToast(status.textContent)}finally{el.value=''}};
+// Local relay bridge. The relay is a separate browser page, not a cross-origin HTTP fetch.
+let lanSession=null,lanIncoming=null;
+const LAN_KEY='sodatsu-lan-address';
+function parseLanAddress(raw){
+ let u;try{u=new URL(raw.trim())}catch{throw Error('http://192.168.x.x:8765 の形式で入力してください')}
+ const a=u.hostname.split('.').map(Number);
+ const privateIP=a.length===4&&a.every(n=>Number.isInteger(n)&&n>=0&&n<=255)&&(a[0]===10||a[0]===172&&a[1]>=16&&a[1]<=31||a[0]===192&&a[1]===168||a[0]===127);
+ if(u.protocol!=='http:'||!privateIP||u.username||u.password||u.pathname!=='/'||u.search||u.hash)throw Error('ローカルIPv4アドレスのHTTP URLを入力してください');
+ return u.origin
+}
+function lanStatus(message){$('lanStatus').textContent=message}
+try{$('lanAddress').value=localStorage.getItem(LAN_KEY)||''}catch{}
+function openLan(payload=null){
+ if(!ready||blocked)return false;
+ try{
+  const origin=parseLanAddress($('lanAddress').value),nonce=uid();
+  const mode=payload?'send':'receive';
+  const url=origin+'/#'+new URLSearchParams({origin:location.origin,nonce,mode}).toString();
+  const popup=window.open(url,'_blank');
+  if(!popup){lanStatus('別画面を開けません。ポップアップを許可するか、サーバー画面を直接開いてファイル交換してください。');return false}
+  lanSession={origin,nonce,popup,payload,owner:state.pet.id,expires:Date.now()+3600000};
+  try{localStorage.setItem(LAN_KEY,origin)}catch{}
+  lanStatus('サーバー画面で部屋を作成・参加してください。連携できないときはファイル交換を使用してください。');
+  return true
+ }catch(e){lanStatus(e.message);return false}
+}
+window.addEventListener('message',e=>{
+ const s=lanSession,m=e.data;
+ if(!s||e.origin!==s.origin||e.source!==s.popup||!m||m.nonce!==s.nonce||Date.now()>s.expires||!ready||blocked||s.owner!==state.pet.id)return;
+ if(m.type==='sodatsu-lan-ready'){
+  // Only the explicitly chosen visit/receipt is shared, never a backup.
+  s.popup.postMessage({type:'sodatsu-lan-payload',nonce:s.nonce,payload:s.payload},s.origin);
+ }else if(m.type==='sodatsu-lan-incoming'){
+  const v=m.payload;
+  if(!validInvite(v)&&!validReceipt(v)){lanStatus('対応していないデータです。');return}
+  if(lanIncoming){lanStatus('先に受信待ちのデータを確認してください。');return}
+  lanIncoming={data:v,owner:state.pet.id};$('lanPreview').textContent=validInvite(v)?v.visitor.pet.name+' が遊びに来ます。':v.host.pet.name+'のお庭から思い出が届きました。';
+  $('lanPending').classList.remove('hidden');lanStatus('交流画面で「受け入れる」を押してください。');
+ }else if(m.type==='sodatsu-lan-sent'){lanStatus('サーバーに送信しました。相手の受け取りを待ちます。')}
+});
+$('lanSend').onclick=()=>{
+ if(!ready||blocked)return;
+ if(state.visits.outgoing.length>=MAX_TICKETS){lanStatus('不要な訪問記録を削除してください');return}
+ const v=inviteFor(state);
+ if(openLan(v)){state.visits.outgoing.unshift(v);save();render()}
+};
+$('lanReceive').onclick=()=>openLan();
+$('lanReject').onclick=()=>{lanIncoming=null;$('lanPending').classList.add('hidden');lanStatus('受信を取り消しました。')};
+$('lanAccept').onclick=()=>{
+ if(!ready||blocked||!lanIncoming)return;
+ const pending=lanIncoming;lanIncoming=null;$('lanPending').classList.add('hidden');
+ if(pending.owner!==state.pet.id){lanStatus('ペットが変更されたため、再度受信してください。');return}
+ try{const kind=receiveVisitData(state,pending.data);save();lanStatus(kind==='guest'?'おともだちが到着しました。':'思い出を受け取りました。');render();if(kind==='guest')switchPage('garden');else showToast('思い出を受け取りました。')}catch(e){lanStatus(e.message)}
+};
 const expressions={
  活発:{feed:['やった！','もぐもぐ！'],reject:['もうおなかいっぱい！','今は遊びたいな'],pet:['うれしい！','もっとなでて！'],clean:['すっきり！'],catch:['つかまえた！']},
  おっとり:{feed:['おいしい…','のんびり、もぐもぐ'],reject:['もう十分だよ','あとで食べるね'],pet:['しあわせ…','うとうと…'],clean:['気持ちいいね'],catch:['ゆっくり遊ぼう']},
