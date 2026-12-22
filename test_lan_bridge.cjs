@@ -1,0 +1,27 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),{webcrypto}=require('crypto');
+let script=fs.readFileSync(__dirname+'/index.html','utf8').split('<script>')[1].split('</script>')[0];script=script.slice(0,script.lastIndexOf('boot().then'));
+const noop=()=>{},ctx=new Proxy({},{get:(t,k)=>t[k]??noop,set:(t,k,v)=>(t[k]=v,true)}),nodes=new Map();
+const node=()=>({value:'',classList:{add:noop,remove:noop,toggle:noop,contains:()=>false},append:noop,replaceChildren:noop,setAttribute:noop,addEventListener:noop,getContext:()=>ctx,style:{},dataset:{},textContent:''});
+const document={getElementById:id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id)},querySelectorAll:()=>[],querySelector:()=>node(),createElement:node,addEventListener:noop,hidden:false};
+let messages=[],listeners={},opened=[];
+const popup={postMessage:(m,origin)=>messages.push({m,origin})};
+const sandbox=vm.createContext({crypto:webcrypto,document,window:{addEventListener:(k,fn)=>listeners[k]=fn,open:(url)=>{opened.push(url);return popup},scrollTo:noop},location:{origin:'https://vianeonia.github.io'},localStorage:{getItem:()=>null,setItem:noop},URL,URLSearchParams,performance:{now:()=>1000},navigator:{},console,assert,messages,listeners,popup,opened,setTimeout:noop,clearTimeout:noop,requestAnimationFrame:noop});
+vm.runInContext(script,sandbox);
+vm.runInContext(`
+ state=fresh('dog');ready=true;
+ assert.equal(parseLanAddress('http://192.168.1.10:8765'),'http://192.168.1.10:8765');
+ for(const x of ['https://192.168.1.10:8765','http://example.org','http://192.168.1.10/path','http://u:p@192.168.1.10'])assert.throws(()=>parseLanAddress(x));
+ $('lanAddress').value='http://192.168.1.10:8765';$('lanSend').onclick();
+ assert.equal(state.visits.outgoing.length,1);assert.equal(opened.length,1);
+ const s=lanSession,ev={source:popup,origin:s.origin,data:{type:'sodatsu-lan-ready',nonce:s.nonce}};
+ listeners.message({...ev,origin:'http://192.168.1.11:8765'});assert.equal(messages.length,0);
+ listeners.message({...ev,source:{}});assert.equal(messages.length,0);
+ listeners.message({...ev,data:{...ev.data,nonce:'bad'}});assert.equal(messages.length,0);
+ listeners.message(ev);assert.equal(messages.length,1);assert.equal(messages[0].m.payload.ticket,state.visits.outgoing[0].ticket);
+ assert(!Object.hasOwn(messages[0].m.payload,'diary'));
+ $('lanReceive').onclick();const r=lanSession,old=state.total,guest=fresh('cat'),invite=inviteFor(guest);
+ listeners.message({source:popup,origin:r.origin,data:{type:'sodatsu-lan-incoming',nonce:r.nonce,payload:invite}});
+ assert(lanIncoming);assert.equal(state.visits.guest,null);
+ $('lanAccept').onclick();assert.equal(state.visits.guest.visitor.pet.id,guest.pet.id);assert.equal(state.total,old);assert(validate(state));
+ console.log('PASS: LAN URL, handshake origin/source/nonce checks, minimal outbound payload, incoming confirmation and preserved growth');
+`,sandbox);
