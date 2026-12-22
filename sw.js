@@ -1,5 +1,5 @@
-const CACHE='sodatsu-phase4-7-0';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='sodatsu-phase41-8-0';
+const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./vendor/qrcode.js','./vendor/jsQR.js'];
 const CACHE_SCOPE='sodatsu-';
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})))));
