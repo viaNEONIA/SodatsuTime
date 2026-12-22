@@ -1,4 +1,4 @@
-const CACHE='sodatsu-phase3-6-0';
+const CACHE='sodatsu-phase4-7-0';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const CACHE_SCOPE='sodatsu-';
 self.addEventListener('install',event=>{
