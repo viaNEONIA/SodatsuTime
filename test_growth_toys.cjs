@@ -9,17 +9,21 @@ vm.runInContext(script,sandbox);
 vm.runInContext(`
 const dog=fresh('dog'),cat=fresh('cat');dog.pet.seed=12345;cat.pet.seed=67890;dog.pet.personality='活発';cat.pet.personality='好奇心旺盛';state=dog;ready=true;
 assert.equal(toyEntitlement(59.99),0);assert.equal(toyEntitlement(60),1);assert.equal(toyEntitlement(419.99),1);assert.equal(toyEntitlement(420),2);
-assert.equal(makePraise(0,59.99,59.99,1000,false),null);
-let p=makePraise(0,180,180,1000,false);assert.equal(p.hours,3);assert.equal(p.continuous,3);
-p=makePraise(50,70,20,1000,false);assert.equal(p.hours,1);assert.equal(p.continuous,0);
-assert.equal(makePraise(60,119.9,59.9,1000,false),null);
-applyAway(30*MIN,Date.now(),true);assert.equal(dog.toyCollection.length,0);assert.equal(dog.lastPraise,null);
-applyAway(30*MIN,Date.now(),true);assert.equal(dog.toyCollection.length,1);assert.equal(dog.lastPraise.hours,1);assert.equal(dog.lastPraise.continuous,0);assert(dog.lastPraise.sim);assert(dog.diary[0].text.includes('累計 1時間'));
+const midnight=new Date(2026,11,22,0,0,0,0).getTime(),prev=dayKey(midnight-1),today=dayKey(midnight);
+assert.equal(dailyPraise(59*MIN),'少しずつ、自分の時間をつくれたね。');assert(dailyPraise(60*MIN).includes('1時間'));
+applyAway(30*MIN,midnight+10*MIN,false);assert.equal(dog.toyCollection.length,0);assert.equal(dog.dailyAway[prev].real,20*MIN);assert.equal(dog.dailyAway[today].real,10*MIN);
+applyAway(30*MIN,midnight+60*MIN,false);assert.equal(dog.toyCollection.length,1);assert.equal(dog.dailyAway[today].real,40*MIN);
+applyAway(20*MIN,midnight+90*MIN,false);assert.equal(dog.dailyAway[today].real,60*MIN);assert.equal(dog.dailyAway[prev].real,20*MIN);
+renderPraise(midnight+90*MIN);assert($('praiseTitle').textContent.includes('1時間'));assert($('praiseYesterday').textContent.includes('20分'));
+renderPraise(midnight+DAY);assert($('praiseTitle').textContent.includes('0分'));assert($('praiseYesterday').textContent.includes('1時間'));
+const before=JSON.stringify(dog.dailyAway);renderPraise(midnight+DAY);assert.equal(JSON.stringify(dog.dailyAway),before);
 const id=dog.toyCollection[0];assert(generatedToy(id));assert(beginPlay(id));assert.equal(playSession.id,id);assert.equal(playSession.kind,generatedToy(id).kind);assert.equal(dog.toyCollection.length,1);
-endPlaySession();const firstScene=JSON.stringify(dog.diary[0].art);const oldTotal=dog.total;applyAway(360*MIN,Date.now(),true);assert.equal(dog.total,oldTotal+360);assert.equal(dog.lastPraise.hours,6);assert.equal(dog.toyCollection.length,2);assert.equal(dog.toyCollection[0],id);
+endPlaySession();const firstScene=JSON.stringify(dog.diary[0].art);const oldTotal=dog.total;applyAway(360*MIN,midnight+480*MIN,true);assert.equal(dog.total,oldTotal+360);assert.equal(dog.dailyAway[today].test,360*MIN);assert.equal(dog.dailyAway[today].real,60*MIN);assert.equal(dog.toyCollection.length,2);assert.equal(dog.toyCollection[0],id);
 assert(dog.diary.some(e=>JSON.stringify(e.art)===firstScene));assert(validate(dog));
 assert.equal(replenishToys(dog).length,0);const restored=migrate(JSON.parse(JSON.stringify(dog)));assert.deepEqual(restored.toyCollection,dog.toyCollection);
-const old=fresh('cat');delete old.toyCollection;delete old.lastPraise;old.total=1200;assert(validate(old));migrate(old);assert.equal(old.toyCollection.length,toyEntitlement(1200));assert(validate(old));assert.equal(old.lastPraise,null);
+const old=fresh('cat');delete old.toyCollection;delete old.lastPraise;delete old.dailyAway;old.total=1200;assert(validate(old));migrate(old);assert.equal(old.toyCollection.length,toyEntitlement(1200));assert(validate(old));assert.equal(old.lastPraise,null);assert.equal(Object.keys(old.dailyAway).length,0);assert.deepEqual(restored.dailyAway,dog.dailyAway);
+const long=fresh('dog');addDailyAway(long,midnight-10*MIN,midnight+2*DAY+30*MIN,false);assert.equal(long.dailyAway[prev].real,10*MIN);assert.equal(long.dailyAway[today].real,DAY);assert.equal(long.dailyAway[dayKey(midnight+DAY)].real,DAY);assert.equal(long.dailyAway[dayKey(midnight+2*DAY)].real,30*MIN);
+addDailyAway(long,midnight-400*DAY,midnight+3*DAY,false);assert.equal(Object.keys(long.dailyAway).length,365);assert(validate(long));assert(!validDailyAway({'bad':{real:0,test:0}}));assert(!validDailyAway({[today]:{real:-1,test:0}}));
 const full=fresh('dog');full.total=1e8;replenishToys(full);assert.equal(full.toyCollection.length,128);assert.equal(new Set(full.toyCollection).size,128);assert.equal(replenishToys(full).length,0);assert.notDeepEqual(toyPool(1),toyPool(2));assert(!validToyCollection(['g0-0-0','g0-0-0']));
 state=dog;dog.care.dirt=.999;assert.equal(cleanGarden(),false);assert.equal(dog.care.dirt,.999);dog.care.dirt=1;assert(cleanGarden());assert.equal(dog.care.dirt,0);assert.equal(cleanGarden(),false);
 const placed=new Set(UNLOCKS.map(x=>x.id));
@@ -28,5 +32,5 @@ for(const petData of [dog.pet,cat.pet])for(let day=0;day<100;day++){const start=
 assert(poses.dog.has('dig')&&poses.dog.has('sit')&&poses.dog.has('wag'));assert(poses.cat.has('groom')&&poses.cat.has('loaf')&&poses.cat.has('pounce'));assert(!poses.dog.has('groom')&&!poses.cat.has('dig'));
 for(const seed of [10,20,30])for(const st of [dog,cat]){const r=rand(seed);for(let i=0;i<100;i++){const v=chooseVisualTarget(st,r);assert(SCENE_POSES.includes(v.pose));if(v.id)assert(st.placed.includes(v.id))}}
 state=dog;render();for(let i=0;i<30;i++)frame(1000+i*16);
-console.log('PASS: hour milestones, cumulative rewards, duplicate-free 128 variants, backup migration, clean refusal, species diary/visual pose coverage, historical scene snapshot, play rendering. Dog poses='+poses.dog.size+' cat poses='+poses.cat.size);
+console.log('PASS: calendar day boundaries, midnight split, separate simulation, daily praise, cumulative rewards, duplicate-free 128 variants, backup migration, clean refusal, species diary/visual pose coverage, historical scene snapshot, play rendering. Dog poses='+poses.dog.size+' cat poses='+poses.cat.size);
 `,sandbox);
