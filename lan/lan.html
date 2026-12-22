@@ -1,0 +1,44 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>そだつ時間 LAN交流</title>
+<style>body{font:16px system-ui,sans-serif;background:#eee9da;color:#344b3d;margin:0}main{max-width:480px;margin:auto;padding:20px}section{background:#fffdf5;border:1px solid #e0ddcc;border-radius:14px;padding:16px;margin:12px 0}h1{font-size:23px}h2{font-size:17px;margin:0 0 8px}p{font-size:14px;line-height:1.6}button,input{font:inherit;border:1px solid #bfc4af;border-radius:9px;padding:10px;background:#fffdf5;color:inherit;margin:4px 4px 4px 0}button{cursor:pointer}button:disabled{opacity:.45}button.primary{background:#586e4d;color:white}input{width:100%;box-sizing:border-box}small{color:#657464}li{margin:10px 0;padding:8px 0;border-bottom:1px solid #e0ddcc;overflow-wrap:anywhere}#status{white-space:pre-wrap;overflow-wrap:anywhere}code{font-size:16px;word-break:break-all}.hidden{display:none}</style>
+<main><h1>そだつ時間 LAN交流</h1><p>同じWi-Fiに接続した端末で、訪問や思い出を交換します。</p><p><small>通信は暗号化されません。信頼できるネットワークでのみ使用し、部屋コードを公開しないでください。</small></p>
+<section><h2>交流の部屋</h2><button id="create" class="primary">新しい部屋を作る</button><label for="code">相手から受け取った部屋コード</label><input id="code" autocomplete="off" maxlength="16" placeholder="16文字の部屋コード"><button id="join">部屋に参加・更新</button><p id="room"></p><small>部屋は作成から60分で消えます。サーバー停止時も消えます。</small></section>
+<section><h2>送信する</h2><p id="staged">アプリから開くと訪問データが準備されます。連携できない場合はファイルを選んでください。</p><input id="file" type="file" accept=".json,application/json"><button id="send" class="primary" disabled>部屋へ送る</button></section>
+<section><h2>受信する</h2><button id="refresh">受信一覧を更新</button><ul id="list"></ul><small>元のアプリで受け入れを確認してください。連携できない場合はJSONを保存し、アプリの交流画面で読み込みます。</small></section>
+<p id="status" role="status"></p></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), params=new URLSearchParams(location.hash.slice(1));
+const nonce=params.get('nonce'),mode=params.get('mode'),parentOrigin=params.get('origin');
+const linked=window.opener&&parentOrigin==='https://vianeonia.github.io'&&/^[a-f0-9]{32}$/.test(nonce||'')&&['send','receive'].includes(mode);
+let room='',payload=null;
+function status(s){$('status').textContent=s}
+function token(){return $('code').value.trim().toLowerCase()}
+function sync(){ $('send').disabled=!(room&&payload);$('room').textContent=room?'参加中：'+room:'' }
+function label(v){return v.format==='sodatsu-visit'?'訪問：'+v.visitor.pet.name:'思い出：'+v.host.pet.name+' → '+v.visitor.pet.name}
+function stage(v){if(!v||!['sodatsu-visit','sodatsu-memory'].includes(v.format)||!v.visitor?.pet||v.format==='sodatsu-memory'&&!v.host?.pet)throw Error('訪問・思い出ファイルを選択してください');payload=v;$('staged').textContent=label(v);sync()}
+async function api(path,data={}){
+ const res=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),cache:'no-store'});
+ const v=await res.json();if(!res.ok)throw Error(v.error||'通信に失敗しました');return v
+}
+function guard(fn){return async()=>{try{await fn()}catch(e){status(e.message||'通信に失敗しました')}}}
+function download(v){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:'application/json'}));a.download=v.format+'-'+v.ticket+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+async function list(){
+ const r=await api('list',{room});const ul=$('list');ul.replaceChildren();
+ if(!r.items.length){const li=document.createElement('li');li.textContent='まだデータはありません。';ul.append(li)}
+ for(const item of r.items){
+  const li=document.createElement('li');li.textContent=item.label;
+  const get=async()=> (await api('get',{room,id:item.id})).payload;
+  if(linked){const b=document.createElement('button');b.textContent='アプリで受け取る';b.className='primary';b.onclick=guard(async()=>{const v=await get();window.opener.postMessage({type:'sodatsu-lan-incoming',nonce,payload:v},parentOrigin);status('元のアプリに戻り、受け入れを確認してください。連携できない場合はファイルを保存してください。')});li.append(document.createElement('br'),b)}
+  const d=document.createElement('button');d.textContent='JSONを保存';d.onclick=guard(async()=>download(await get()));li.append(d);ul.append(li)
+ }
+}
+$('create').onclick=guard(async()=>{const v=await api('create');room=v.room;$('code').value=room;sync();await list();status('部屋を作成しました。コードを相手に伝えてください。')});
+$('join').onclick=guard(async()=>{const next=token();if(!/^[a-f0-9]{16}$/.test(next))throw Error('16文字の部屋コードを入力してください');room=next;try{await list();sync();status('参加しました。')}catch(e){room='';sync();$('list').replaceChildren();throw e}});
+$('refresh').onclick=guard(async()=>{if(!room)throw Error('部屋に参加してください');await list();status('受信一覧を更新しました。')});
+$('file').onchange=async()=>{try{const f=$('file').files[0];if(!f)return;if(f.size>65536)throw Error('ファイルが大きすぎます');stage(JSON.parse(await f.text()));status('ファイルを準備しました。')}catch(e){payload=null;sync();status(e.message)}};
+$('send').onclick=guard(async()=>{if(!room||!payload)return;const sent=payload;await api('send',{room,payload:sent});if(payload===sent){payload=null;$('file').value='';$('staged').textContent='送信済みです。';sync()}if(linked)window.opener.postMessage({type:'sodatsu-lan-sent',nonce},parentOrigin);await list();status('送信しました。相手に受信一覧を更新してもらってください。')});
+if(linked){
+ window.addEventListener('message',e=>{const m=e.data;if(e.origin!==parentOrigin||e.source!==window.opener||m?.nonce!==nonce||m.type!=='sodatsu-lan-payload')return;try{if(m.payload){stage(m.payload);status('アプリから送信データを受け取りました。')}}catch(err){status(err.message)}});
+ window.opener.postMessage({type:'sodatsu-lan-ready',nonce},parentOrigin)
+}else{status('ファイル交換モードです。アプリから訪問・思い出ファイルを保存し、ここで選択できます。')}
+</script></html>
