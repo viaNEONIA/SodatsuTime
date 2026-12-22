@@ -27,12 +27,16 @@
 <section id="journal" class="hidden"><h2>お留守番日記</h2><p class="intro" id="journalIntro"></p><div id="entries"></div></section>
 <section id="collection" class="hidden"><h2>暮らしの道具</h2><p class="intro" id="collectionIntro"></p><div id="favoriteSummary" class="panel" style="margin-bottom:12px"></div><div id="items" class="items"></div><div class="panel" style="margin-top:16px"><h3>お留守番の記録</h3><p id="stats"></p><p class="fine">時間はこのアプリを表示していなかった時間です。</p></div></section>
 <section id="visits" class="hidden"><h2>おともだち</h2><p class="intro">訪問ファイルで、離れたお庭へ遊びに行こう。</p>
-<div class="panel"><h3>同じWi-Fiで交流</h3><p class="fine">PCでLAN交流サーバーを起動し、そのアドレスを入力してください。部屋コードは相手と共有します。</p><label class="fine" for="lanAddress">サーバーのアドレス</label><input id="lanAddress" type="url" inputmode="url" placeholder="http://192.168.1.10:8765" autocomplete="off" style="width:100%;margin:6px 0;padding:9px;border:1px solid var(--line);border-radius:8px"><div class="row"><button class="button primary" id="lanSend">LANで遊びに行く</button><button class="button" id="lanReceive">LANで受け取る</button></div><p class="fine" id="lanStatus" role="status">信頼できる自宅のネットワークでのみ使用してください。</p><div id="lanPending" class="hidden"><p id="lanPreview"></p><div class="row"><button class="button primary" id="lanAccept">受け入れる</button><button class="button" id="lanReject">取り消す</button></div></div><p class="fine">画面の連携ができない場合も、サーバー画面からJSONを保存・読み込みできます。</p><a class="fine" href="https://github.com/viaNEONIA/SodatsuTime#lan交流の使い方" target="_blank" rel="noopener">サーバーの準備方法</a></div>
+<div class="panel"><h3>QRコードで交流</h3><p class="fine">ペットの訪問・思い出を、近くの端末とネットなしで交換できます。</p><div class="row"><button class="button primary" id="qrSend">訪問QRを表示</button><button class="button" id="qrScan">カメラで読み取る</button><button class="button" id="qrImage">画像から読み取る</button><input id="qrImageFile" type="file" accept="image/*" hidden></div>
+<p class="fine" id="qrStatus" role="status">相手の画面に表示されたQRコードを読み取ってください。</p>
+<div id="qrShow" class="hidden"><p id="qrTitle"></p><canvas id="qrCanvas" aria-label="交流用QRコード" style="display:block;width:min(100%,360px);height:auto;margin:12px auto;background:white;image-rendering:pixelated"></canvas><p class="fine">相手のアプリの「カメラで読み取る」を使ってください。</p><div class="row"><button class="button" id="qrSave">QR画像を保存</button><button class="button" id="qrClose">閉じる</button></div></div>
+<div id="qrReader" class="hidden"><video id="qrVideo" muted playsinline autoplay style="width:100%;max-height:280px;object-fit:contain;background:#26392d;border-radius:10px"></video><button class="button" id="qrStop">読み取りを終了</button></div>
+<div id="qrPending" class="hidden"><div id="qrPreview"></div><div class="row"><button class="button primary" id="qrAccept">受け入れる</button><button class="button" id="qrReject">取り消す</button></div></div></div>
 <div class="panel"><h3>遊びに行く</h3><p>自分のペットの訪問ファイルを相手に送ります。元のペットはそのまま残ります。</p><button class="button primary" id="sendVisit">訪問ファイルを作成</button><p class="fine">送ったファイルは相手のアプリで読み込めます。</p><div id="outgoingList"></div></div>
 <div class="panel"><h3>お迎え・おかえり</h3><p>訪問ファイル、または相手から届いた思い出ファイルを読み込みます。</p><button class="button primary" id="receiveVisit">ファイルを読み込む</button><input type="file" id="visitFile" accept=".json,application/json" hidden><p id="visitStatus" class="fine" role="status"></p><div id="activeGuest"></div></div>
 <div class="panel"><h3>持ち帰りの思い出</h3><p class="fine">お見送りした相手に思い出ファイルを送れます。</p><div id="returnList"></div></div>
 <h3>出会ったペット</h3><div id="friendList" class="visit-list"></div></section>
-<section id="settings" class="hidden"><h2>設定</h2><p class="intro">ペットと暮らしの管理</p><div class="panel"><h3>ペット</h3><div class="setting"><label for="petInput">名前</label><input id="petInput" maxlength="20"></div><button class="button" id="rename">名前を保存</button></div><div class="panel"><h3>データ</h3><p id="storageMode">保存方式を確認中…</p><p id="persistentStatus">保存データの保護：確認中</p><button class="button" id="persist">永続保存を要求</button><p class="fine">ブラウザのデータ消去に備え、定期的にバックアップしてください。</p><div class="row"><button class="button" id="backup">バックアップ書出し</button><button class="button" id="restore">復元</button><input type="file" id="file" accept=".json,application/json" hidden></div></div><div class="panel"><h3>アプリのインストール</h3><p id="pwaStatus">確認中…</p><div class="row"><button class="button primary" id="installApp" disabled>インストール</button><button class="button" id="checkUpdate" disabled>更新を確認</button><button class="button" id="updateApp" disabled>更新を適用</button></div><p class="fine" id="updateStatus" role="status">更新機能を準備しています…</p><p class="fine" id="installHint">ブラウザのメニューからホーム画面に追加できます。</p></div><div class="panel dev"><h3>開発・試験用</h3><p>非表示時間を加算して成長・日記・解除を確認します。実際の計測値ではありません。</p><div class="row" id="sim"><button class="button" data-min="30">＋30分</button><button class="button" data-min="480">＋8時間</button><button class="button" data-min="10080">＋7日</button></div><p>犬・猫の見た目を試すため、別個体を作成できます。現在の育成は初期化されます。</p><div class="row"><button class="button" id="newDog">犬で初期化</button><button class="button" id="newCat">猫で初期化</button></div></div><p class="fine">Phase 4 v0.7 ・ LAN交流対応</p></section>
+<section id="settings" class="hidden"><h2>設定</h2><p class="intro">ペットと暮らしの管理</p><div class="panel"><h3>ペット</h3><div class="setting"><label for="petInput">名前</label><input id="petInput" maxlength="20"></div><button class="button" id="rename">名前を保存</button></div><div class="panel"><h3>データ</h3><p id="storageMode">保存方式を確認中…</p><p id="persistentStatus">保存データの保護：確認中</p><button class="button" id="persist">永続保存を要求</button><p class="fine">ブラウザのデータ消去に備え、定期的にバックアップしてください。</p><div class="row"><button class="button" id="backup">バックアップ書出し</button><button class="button" id="restore">復元</button><input type="file" id="file" accept=".json,application/json" hidden></div></div><div class="panel"><h3>アプリのインストール</h3><p id="pwaStatus">確認中…</p><div class="row"><button class="button primary" id="installApp" disabled>インストール</button><button class="button" id="checkUpdate" disabled>更新を確認</button><button class="button" id="updateApp" disabled>更新を適用</button></div><p class="fine" id="updateStatus" role="status">更新機能を準備しています…</p><p class="fine" id="installHint">ブラウザのメニューからホーム画面に追加できます。</p></div><div class="panel dev"><h3>開発・試験用</h3><p>非表示時間を加算して成長・日記・解除を確認します。実際の計測値ではありません。</p><div class="row" id="sim"><button class="button" data-min="30">＋30分</button><button class="button" data-min="480">＋8時間</button><button class="button" data-min="10080">＋7日</button></div><p>犬・猫の見た目を試すため、別個体を作成できます。現在の育成は初期化されます。</p><div class="row"><button class="button" id="newDog">犬で初期化</button><button class="button" id="newCat">猫で初期化</button></div></div><p class="fine">Phase 4.1 v0.8 ・ QR交流対応</p></section>
 </main>
 <nav class="nav" aria-label="画面切替">
 <button data-page="garden" class="active"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10H3zM9 21v-7h6v7"/></svg>お庭</button>
@@ -42,7 +46,7 @@
 <button data-page="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m10 3-1 3-3 1-3 3 2 2-2 2 3 3 3 1 1 3h4l1-3 3-1 3-3-2-2 2-2-3-3-3-1-1-3z"/></svg>設定</button>
 </nav>
 <div class="toast" id="toast" role="status"></div>
-<script>
+<script src="vendor/qrcode.js"></script><script src="vendor/jsQR.js"></script><script>
 'use strict';
 const $=id=>document.getElementById(id), KEY='sodatsu-phase0-v1', DAY=86400000, MIN=60000;
 const UNLOCKS=[{id:'ball',t:15,n:'ボール'},{id:'food',t:30,n:'食器'},{id:'cushion',t:60,n:'クッション'},{id:'toy',t:120,n:'ぬいぐるみ'},{id:'tunnel',t:180,n:'トンネル'},{id:'bed',t:240,n:'ベッド'},{id:'flowers',t:360,n:'花壇'},{id:'house',t:480,n:'小屋'},{id:'deck',t:720,n:'ウッドデッキ'},{id:'garden',t:1440,n:'広い庭'}];
@@ -277,7 +281,7 @@ function applyAway(ms,end=Date.now(),sim=false){
  save()
 }
 function resume(){if(!ready||blocked)return;if(state.hiddenAt!==null){const t=state.hiddenAt;state.hiddenAt=null;applyAway(Math.max(0,Date.now()-t));save()}render()}
-function hide(){if(!ready||blocked)return;endPlaySession();if(state.hiddenAt===null){state.hiddenAt=Date.now();save()}}
+function hide(){stopQRScan();if(!ready||blocked)return;endPlaySession();if(state.hiddenAt===null){state.hiddenAt=Date.now();save()}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hide();else resume()});window.addEventListener('pagehide',hide);window.addEventListener('pageshow',()=>{if(!document.hidden)resume()});
 function icon(ctx,id,x,y,s=1){ctx.save();ctx.translate(x,y);ctx.scale(s,s);const p=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(a,b,w,h)};const groups={
  rope:[[3,9,5,5,'#b98954'],[7,10,10,3,'#d2b779'],[17,9,5,5,'#b98954'],[5,8,2,7,'#e0c990'],[18,8,2,7,'#e0c990']],
@@ -295,7 +299,7 @@ function icon(ctx,id,x,y,s=1){ctx.save();ctx.translate(x,y);ctx.scale(s,s);const
 for(const c of document.querySelectorAll('[data-icon]'))icon(c.getContext('2d'),c.dataset.icon,0,0);
 function render(){const p=state.pet;$('petName').textContent=p.name;$('petType').textContent=TYPES[p.species][p.type][0]+' ・ '+p.personality;$('stage').textContent=life(state.total);$('growth').style.width=progress(state.total)+'%';$('growthText').textContent=progress(state.total)+'%';document.querySelector('.track').setAttribute('aria-valuenow',progress(state.total));$('lastAway').textContent=state.last>=1?'前回のお留守番：'+fmt(state.last):'あなたが離れている間に、少しずつ成長します。';$('unread').classList.toggle('hidden',!state.unread);$('journalIntro').textContent=p.name+'が過ごした小さな時間';$('entries').replaceChildren();if(!state.diary.length){const d=document.createElement('div');d.className='panel empty';d.textContent='15分以上離れて過ごすと、日記が届きます。';$('entries').append(d)}for(const e of state.diary){const d=document.createElement('article');d.className='panel';const meta=document.createElement('div');meta.className='meta';meta.textContent=new Date(e.date).toLocaleDateString('ja-JP')+' ・ '+fmt(e.minutes)+(e.sim?' ・ 試験':'')+(e.art?.guest?' ・ 交流':'');const t=document.createElement('p');t.textContent=e.text;d.append(meta);attachDiaryArt(d,e,e===state.diary[0]&&!$('journal').classList.contains('hidden'));d.append(t);if(Array.isArray(e.events)){const used=[...new Set(e.events.map(v=>v.objectId).filter(Boolean))];if(used.length){const caption=document.createElement('div');caption.className='fine';caption.textContent='使った道具：'+used.map(id=>UNLOCKS.find(u=>u.id===id)?.n||id).join('、');d.append(caption)}}for(const reward of e.rewards){const b=document.createElement('span');b.className='tag';b.textContent='解除：'+reward;d.append(b)}const fav=document.createElement('button');fav.className='button';fav.style.marginTop='9px';fav.textContent=e.favorite?'★ お気に入り':'☆ お気に入り';fav.addEventListener('click',()=>{e.favorite=!e.favorite;save();render()});d.append(fav);$('entries').append(d)}
 const favorite=favoriteObject(state),favPanel=$('favoriteSummary');favPanel.replaceChildren();const favTitle=document.createElement('h3');favTitle.textContent=p.name+'のお気に入り';const favNote=document.createElement('p');favNote.textContent=favorite?UNLOCKS.find(u=>u.id===favorite).n+(state.placed.includes(favorite)?' ・ 配置中':' ・ 収納中'):'まだ探索中です。お留守番で少しずつ好みが育ちます。';favPanel.append(favTitle,favNote);$('items').replaceChildren();$('collectionIntro').textContent='アプリを離れて過ごした時間で解除。道具を押すと配置・収納できます。';for(const u of UNLOCKS){const unlocked=state.unlocks.includes(u.id),placed=state.placed.includes(u.id);const b=document.createElement('button');b.className='item'+(unlocked?'':' locked');b.disabled=!unlocked;const c=document.createElement('canvas');c.width=c.height=24;icon(c.getContext('2d'),u.id,0,0);const l=document.createElement('div'),title=document.createElement('strong'),small=document.createElement('small');title.textContent=u.n;small.textContent=unlocked?(placed?'配置中':'収納中')+(u.id===favorite?' ・ ★':'')+(state.uses?.[u.id]?' ・ '+state.uses[u.id]+'回の記録':''):fmt(u.t);l.append(title,small);b.append(c,l);b.addEventListener('click',()=>{state.placed=placed?state.placed.filter(x=>x!==u.id):[...state.placed,u.id];save();render();showToast(placed?'収納しました':'配置しました')});$('items').append(b)}$('stats').textContent='累積：'+fmt(state.total)+'\n最長連続：'+fmt(state.best)+'\n道具：'+state.unlocks.length+' / '+UNLOCKS.length;$('petInput').value=p.name;renderVisits();updateStorageStatus()}
-function switchPage(id){if(id!=='garden')endPlaySession();for(const x of ['garden','journal','collection','visits','settings'])$(x).classList.toggle('hidden',x!==id);document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='journal'){state.unread=false;save()}render();window.scrollTo(0,0)}
+function switchPage(id){if(id!=='visits')closeQR();if(id!=='garden')endPlaySession();for(const x of ['garden','journal','collection','visits','settings'])$(x).classList.toggle('hidden',x!==id);document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='journal'){state.unread=false;save()}render();window.scrollTo(0,0)}
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>switchPage(b.dataset.page));
 $('rename').onclick=()=>{const n=$('petInput').value.trim();if(n){state.pet.name=n;save();render();showToast('名前を保存しました')}};
 $('backup').onclick=()=>{const a=document.createElement('a');const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='sodatsu-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
@@ -373,8 +377,8 @@ function renderVisits(){
  const active=$('activeGuest'),out=$('outgoingList'),returns=$('returnList'),friends=$('friendList');[active,out,returns,friends].forEach(el=>el.replaceChildren());
  if(guest){active.append(petCard(guest.visitor,'訪問中'),visitButton('お庭へ',()=>switchPage('garden')),visitButton('お見送り',()=>{if(confirm(guest.visitor.pet.name+'をお見送りしますか？')){finishVisit(state);save();render();showToast('思い出を日記に残しました')}}))}
  else active.textContent='現在の訪問者はいません。';
- for(const t of v.outgoing){const d=document.createElement('div');d.className='friendCard';const box=document.createElement('div');box.textContent=new Date(t.date).toLocaleDateString('ja-JP')+' の訪問';box.append(document.createElement('br'),visitButton('再保存',()=>downloadVisit(t)),visitButton('LANで送る',()=>openLan(t)),visitButton('記録を削除',()=>{if(confirm('この訪問の思い出は受け取れなくなります。削除しますか？')){v.outgoing=v.outgoing.filter(a=>a.ticket!==t.ticket);save();render()}}));d.append(box);out.append(d)}
- for(const t of v.returns){returns.append(petCard(t.visitor,new Date(t.date).toLocaleDateString('ja-JP')),visitButton('思い出ファイルを保存',()=>downloadVisit(t)),visitButton('LANで送り返す',()=>openLan(t)))}
+ for(const t of v.outgoing){const d=document.createElement('div');d.className='friendCard';const box=document.createElement('div');box.textContent=new Date(t.date).toLocaleDateString('ja-JP')+' の訪問';box.append(document.createElement('br'),visitButton('再保存',()=>downloadVisit(t)),visitButton('QRを表示',()=>showVisitQR(t)),visitButton('記録を削除',()=>{if(confirm('この訪問の思い出は受け取れなくなります。削除しますか？')){v.outgoing=v.outgoing.filter(a=>a.ticket!==t.ticket);save();render()}}));d.append(box);out.append(d)}
+ for(const t of v.returns){returns.append(petCard(t.visitor,new Date(t.date).toLocaleDateString('ja-JP')),visitButton('思い出ファイルを保存',()=>downloadVisit(t)),visitButton('思い出QRを表示',()=>showVisitQR(t)))}
  if(!v.returns.length)returns.textContent='まだ思い出はありません。';
  for(const f of v.friends){const d=document.createElement('div');d.className='panel';d.append(petCard(f,f.count+'回の交流'));friends.append(d)}
  if(!v.friends.length)friends.textContent='まだ出会ったペットはいません。';
@@ -382,60 +386,96 @@ function renderVisits(){
 $('sendVisit').onclick=()=>{if(!ready||blocked)return;if(state.visits.outgoing.length>=MAX_TICKETS){showToast('不要な訪問記録を削除してください');return}const v=inviteFor(state);state.visits.outgoing.unshift(v);save();render();downloadVisit(v);showToast('訪問ファイルを作成しました')};
 $('receiveVisit').onclick=()=>$('visitFile').click();
 $('visitFile').onchange=async()=>{const el=$('visitFile'),status=$('visitStatus');try{const f=el.files[0];if(!f)return;if(f.size>65536)throw Error('ファイルが大きすぎます');const raw=JSON.parse(await f.text());if(!ready||blocked)return;const kind=receiveVisitData(state,raw);save();status.textContent=kind==='guest'?'おともだちが到着しました。':'思い出を受け取りました。';render();if(kind==='guest')switchPage('garden');else showToast(status.textContent)}catch(e){status.textContent=e instanceof SyntaxError?'JSONファイルを読み込めません':e.message;showToast(status.textContent)}finally{el.value=''}};
-// Local relay bridge. The relay is a separate browser page, not a cross-origin HTTP fetch.
-let lanSession=null,lanIncoming=null;
-const LAN_KEY='sodatsu-lan-address';
-function parseLanAddress(raw){
- let u;try{u=new URL(raw.trim())}catch{throw Error('http://192.168.x.x:8765 の形式で入力してください')}
- const a=u.hostname.split('.').map(Number);
- const privateIP=a.length===4&&a.every(n=>Number.isInteger(n)&&n>=0&&n<=255)&&(a[0]===10||a[0]===172&&a[1]>=16&&a[1]<=31||a[0]===192&&a[1]===168||a[0]===127);
- if(u.protocol!=='http:'||!privateIP||u.username||u.password||u.pathname!=='/'||u.search||u.hash)throw Error('ローカルIPv4アドレスのHTTP URLを入力してください');
- return u.origin
+// QR exchange: compact, versioned, offline data, not a URL or a full backup.
+const QR_PREFIX='SDT1:',QR_MAX=2000;
+let qrPending=null,qrDisplayed=null,qrStream=null,qrTimer=null,qrEpoch=0;
+function qrPet(v){
+ if(!validVisitPet(v))throw Error('ペットの情報が不正です');
+ const p=v.pet;return [p.id,p.seed,p.species==='dog'?0:1,p.type,p.name,PERSONAL.indexOf(p.personality),v.total]
 }
-function lanStatus(message){$('lanStatus').textContent=message}
-try{$('lanAddress').value=localStorage.getItem(LAN_KEY)||''}catch{}
-function openLan(payload=null){
+function fromQrPet(a){
+ if(!Array.isArray(a)||a.length!==7||![0,1].includes(a[2])||!Number.isInteger(a[5])||a[5]<0||a[5]>=PERSONAL.length)throw Error('ペットの情報が不正です');
+ const v={pet:{id:a[0],seed:a[1],species:a[2]===0?'dog':'cat',type:a[3],name:a[4],personality:PERSONAL[a[5]]},total:a[6]};
+ return cleanPet(v)
+}
+function encodeVisitQR(v){
+ let a;
+ if(validInvite(v))a=[0,v.ticket,v.date,qrPet(v.visitor)];
+ else if(validReceipt(v))a=[1,v.ticket,v.date,qrPet(v.visitor),v.memory,qrPet(v.host),VISIT_ACTIONS.indexOf(v.action),[...new Set(v.placed)].map(id=>UNLOCKS.findIndex(u=>u.id===id))];
+ else throw Error('対応する交流データではありません');
+ const bytes=new TextEncoder().encode(JSON.stringify(a));const code=QR_PREFIX+btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ if(code.length>QR_MAX)throw Error('データが大きいため、ファイル交換を使用してください');
+ return code
+}
+function decodeVisitQR(code){
+ if(typeof code!=='string'||code.length>QR_MAX||!code.startsWith(QR_PREFIX)||!/^[A-Za-z0-9_-]+$/.test(code.slice(QR_PREFIX.length)))throw Error('そだつ時間の交流QRではありません');
+ let a;try{const raw=atob(code.slice(QR_PREFIX.length).replace(/-/g,'+').replace(/_/g,'/'));a=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(raw,c=>c.charCodeAt(0))))}catch{throw Error('QRデータが破損しています')}
+ if(!Array.isArray(a)||!([0,1].includes(a[0])))throw Error('対応する交流QRではありません');
+ const v={format:a[0]===0?'sodatsu-visit':'sodatsu-memory',version:1,ticket:a[1],date:a[2],visitor:fromQrPet(a[3])};
+ if(a[0]===0){if(a.length!==4||!validInvite(v))throw Error('訪問QRが不正です')}
+ else{
+  if(a.length!==8||!Number.isInteger(a[6])||a[6]<0||a[6]>=VISIT_ACTIONS.length||!Array.isArray(a[7])||a[7].length>UNLOCKS.length||!a[7].every(i=>Number.isInteger(i)&&i>=0&&i<UNLOCKS.length))throw Error('思い出QRが不正です');
+  Object.assign(v,{memory:a[4],host:fromQrPet(a[5]),action:VISIT_ACTIONS[a[6]],placed:a[7].map(i=>UNLOCKS[i].id)});
+  if(!validReceipt(v))throw Error('思い出QRが不正です')
+ }
+ return v
+}
+function qrMatrix(code){if(typeof qrcode!=='function')throw Error('QR機能を準備できませんでした。アプリの更新を確認してください');const q=qrcode(0,'M');q.addData(code,'Byte');q.make();return q}
+function renderQR(canvas,q){const n=q.getModuleCount(),scale=6,quiet=4;canvas.width=canvas.height=(n+quiet*2)*scale;const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#000';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))ctx.fillRect((x+quiet)*scale,(y+quiet)*scale,scale,scale)}
+function qrStatus(message){$('qrStatus').textContent=message}
+function showVisitQR(v){
  if(!ready||blocked)return false;
- try{
-  const origin=parseLanAddress($('lanAddress').value),nonce=uid();
-  const mode=payload?'send':'receive';
-  const url=origin+'/#'+new URLSearchParams({origin:location.origin,nonce,mode}).toString();
-  const popup=window.open(url,'_blank');
-  if(!popup){lanStatus('別画面を開けません。ポップアップを許可するか、サーバー画面を直接開いてファイル交換してください。');return false}
-  lanSession={origin,nonce,popup,payload,owner:state.pet.id,expires:Date.now()+3600000};
-  try{localStorage.setItem(LAN_KEY,origin)}catch{}
-  lanStatus('サーバー画面で部屋を作成・参加してください。連携できないときはファイル交換を使用してください。');
-  return true
- }catch(e){lanStatus(e.message);return false}
+ try{const q=qrMatrix(encodeVisitQR(v));stopQRScan();qrPending=null;$('qrPending').classList.add('hidden');renderQR($('qrCanvas'),q);qrDisplayed={v,owner:state.pet.id};$('qrTitle').textContent=validInvite(v)?v.visitor.pet.name+' の訪問QR':v.host.pet.name+' から '+v.visitor.pet.name+' への思い出QR';$('qrShow').classList.remove('hidden');qrStatus('QRコードを表示しました。');$('qrShow').scrollIntoView?.({block:'nearest'});return true}catch(e){qrStatus(e.message||'QRコードを生成できませんでした');return false}
 }
-window.addEventListener('message',e=>{
- const s=lanSession,m=e.data;
- if(!s||e.origin!==s.origin||e.source!==s.popup||!m||m.nonce!==s.nonce||Date.now()>s.expires||!ready||blocked||s.owner!==state.pet.id)return;
- if(m.type==='sodatsu-lan-ready'){
-  // Only the explicitly chosen visit/receipt is shared, never a backup.
-  s.popup.postMessage({type:'sodatsu-lan-payload',nonce:s.nonce,payload:s.payload},s.origin);
- }else if(m.type==='sodatsu-lan-incoming'){
-  const v=m.payload;
-  if(!validInvite(v)&&!validReceipt(v)){lanStatus('対応していないデータです。');return}
-  if(lanIncoming){lanStatus('先に受信待ちのデータを確認してください。');return}
-  lanIncoming={data:v,owner:state.pet.id};$('lanPreview').textContent=validInvite(v)?v.visitor.pet.name+' が遊びに来ます。':v.host.pet.name+'のお庭から思い出が届きました。';
-  $('lanPending').classList.remove('hidden');lanStatus('交流画面で「受け入れる」を押してください。');
- }else if(m.type==='sodatsu-lan-sent'){lanStatus('サーバーに送信しました。相手の受け取りを待ちます。')}
-});
-$('lanSend').onclick=()=>{
+function stopQRScan(){
+ qrEpoch++;clearTimeout(qrTimer);qrTimer=null;
+ if(qrStream){for(const t of qrStream.getTracks())t.stop();qrStream=null}
+ const v=$('qrVideo');if(v){v.pause?.();v.srcObject=null}
+ $('qrReader')?.classList.add('hidden')
+}
+function closeQR(){stopQRScan();qrPending=null;qrDisplayed=null;$('qrShow').classList.add('hidden');$('qrPending').classList.add('hidden')}
+function qrPreview(v){
+ if(!ready||blocked)return false;
+ // Validate the same constraints without mutating the live state.
+ if(validInvite(v)){if(v.visitor.pet.id===state.pet.id)throw Error('自分の訪問QRは読み込めません');if(state.visits.guest)throw Error('先に今のおともだちをお見送りしてください');if(state.visits.seen.includes(v.ticket))throw Error('この訪問QRは使用済みです')}
+ else if(validReceipt(v)){if(v.visitor.pet.id!==state.pet.id)throw Error('自分宛ての思い出ではありません');if(state.visits.seen.includes(v.ticket))throw Error('この思い出は受取済みです');if(!state.visits.outgoing.some(t=>t.ticket===v.ticket))throw Error('対応する訪問記録がありません')}
+ else throw Error('対応する交流QRではありません');
+ stopQRScan();qrDisplayed=null;$('qrShow').classList.add('hidden');qrPending={data:v,owner:state.pet.id};
+ $('qrPreview').replaceChildren(petCard(validInvite(v)?v.visitor:v.host,validInvite(v)?'訪問してきます':'思い出が届きました'));
+ $('qrPending').classList.remove('hidden');qrStatus('相手を確認し、受け入れるを押してください。');return true
+}
+function readQRSource(source,w,h,max=1200){
+ if(typeof jsQR!=='function')throw Error('QR読み取り機能を準備できませんでした。アプリの更新を確認してください');
+ if(!w||!h)return null;const c=document.createElement('canvas'),ratio=Math.min(1,max/Math.max(w,h));c.width=Math.max(1,Math.round(w*ratio));c.height=Math.max(1,Math.round(h*ratio));const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(source,0,0,c.width,c.height);const img=ctx.getImageData(0,0,c.width,c.height);return jsQR(img.data,c.width,c.height,{inversionAttempts:'attemptBoth'})?.data||null
+}
+async function startQRScan(){
  if(!ready||blocked)return;
- if(state.visits.outgoing.length>=MAX_TICKETS){lanStatus('不要な訪問記録を削除してください');return}
- const v=inviteFor(state);
- if(openLan(v)){state.visits.outgoing.unshift(v);save();render()}
+ closeQR();if(!navigator.mediaDevices?.getUserMedia){qrStatus('この環境ではカメラを利用できません。画像から読み取るかファイル交換を使用してください。');return}
+ const epoch=qrEpoch;$('qrReader').classList.remove('hidden');qrStatus('カメラの許可を確認しています…');
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+  if(epoch!==qrEpoch||document.hidden||$('visits').classList.contains('hidden')){for(const t of stream.getTracks())t.stop();return}
+  qrStream=stream;const video=$('qrVideo');video.srcObject=stream;await video.play();if(epoch!==qrEpoch)return;
+  qrStatus('相手のQRコード全体をカメラに映してください。');
+  const scan=()=>{if(epoch!==qrEpoch)return;try{if(video.readyState>=2){const code=readQRSource(video,video.videoWidth,video.videoHeight,1000);if(code){try{qrPreview(decodeVisitQR(code));return}catch(e){stopQRScan();qrStatus(e.message);return}}}}catch(e){stopQRScan();qrStatus(e.message);return}qrTimer=setTimeout(scan,200)};scan()
+ }catch(e){if(epoch===qrEpoch){stopQRScan();qrStatus('カメラを起動できません。許可・端末設定を確認するか、画像から読み取ってください。')}}
+}
+$('qrSend').onclick=()=>{if(!ready||blocked)return;if(state.visits.outgoing.length>=MAX_TICKETS){qrStatus('不要な訪問記録を削除してください');return}const v=inviteFor(state);if(showVisitQR(v)){state.visits.outgoing.unshift(v);save();render()}};
+$('qrScan').onclick=startQRScan;
+$('qrStop').onclick=()=>{stopQRScan();qrStatus('カメラを停止しました。')};
+$('qrClose').onclick=()=>{closeQR();qrStatus('QR表示を閉じました。')};
+$('qrSave').onclick=()=>{if(!qrDisplayed||qrDisplayed.owner!==state.pet.id)return;$('qrCanvas').toBlob(blob=>{if(!blob){qrStatus('画像を保存できません');return}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sodatsu-qr.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},'image/png')};
+$('qrImage').onclick=()=>{if(!ready||blocked)return;closeQR();$('qrImageFile').click()};
+$('qrImageFile').onchange=async()=>{const el=$('qrImageFile'),f=el.files[0];if(!f)return;closeQR();const epoch=qrEpoch;let bitmap=null,url=null;
+ try{if(f.size>12000000)throw Error('画像が大きすぎます（12MBまで）');
+  if(typeof createImageBitmap==='function'){try{bitmap=await createImageBitmap(f)}catch{}}
+  if(!bitmap){url=URL.createObjectURL(f);bitmap=await new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(Error('画像を読み込めません'));i.src=url})}
+  if(epoch!==qrEpoch||document.hidden||$('visits').classList.contains('hidden'))return;
+  const w=bitmap.width||bitmap.naturalWidth,h=bitmap.height||bitmap.naturalHeight;const code=readQRSource(bitmap,w,h,1600);if(!code)throw Error('QRコードが見つかりません。鮮明な画像を選択してください');qrPreview(decodeVisitQR(code))
+ }catch(e){if(epoch===qrEpoch)qrStatus(e.message||'画像を読み込めません')}finally{bitmap?.close?.();if(url)URL.revokeObjectURL(url);el.value=''}
 };
-$('lanReceive').onclick=()=>openLan();
-$('lanReject').onclick=()=>{lanIncoming=null;$('lanPending').classList.add('hidden');lanStatus('受信を取り消しました。')};
-$('lanAccept').onclick=()=>{
- if(!ready||blocked||!lanIncoming)return;
- const pending=lanIncoming;lanIncoming=null;$('lanPending').classList.add('hidden');
- if(pending.owner!==state.pet.id){lanStatus('ペットが変更されたため、再度受信してください。');return}
- try{const kind=receiveVisitData(state,pending.data);save();lanStatus(kind==='guest'?'おともだちが到着しました。':'思い出を受け取りました。');render();if(kind==='guest')switchPage('garden');else showToast('思い出を受け取りました。')}catch(e){lanStatus(e.message)}
-};
+$('qrReject').onclick=()=>{qrPending=null;$('qrPending').classList.add('hidden');qrStatus('受信を取り消しました。')};
+$('qrAccept').onclick=()=>{if(!ready||blocked||!qrPending)return;const pending=qrPending;qrPending=null;$('qrPending').classList.add('hidden');if(pending.owner!==state.pet.id){qrStatus('ペットが変更されたため、再度読み取ってください。');return}try{const kind=receiveVisitData(state,pending.data);save();qrStatus(kind==='guest'?'おともだちが到着しました。':'思い出を受け取りました。');render();if(kind==='guest')switchPage('garden');else showToast('思い出を受け取りました。')}catch(e){qrStatus(e.message)}};
 const expressions={
  活発:{feed:['やった！','もぐもぐ！'],reject:['もうおなかいっぱい！','今は遊びたいな'],pet:['うれしい！','もっとなでて！'],clean:['すっきり！'],catch:['つかまえた！']},
  おっとり:{feed:['おいしい…','のんびり、もぐもぐ'],reject:['もう十分だよ','あとで食べるね'],pet:['しあわせ…','うとうと…'],clean:['気持ちいいね'],catch:['ゆっくり遊ぼう']},
